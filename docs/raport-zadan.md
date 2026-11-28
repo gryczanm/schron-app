@@ -1,6 +1,6 @@
 # Raport wykonania zadań
 
-Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, terminy, commity, dokumentacja i testy. Daty pochodzą z GitHuba (założenie zadania i merge do `main`). Stan na 28.11.2026 (wieczór).
+Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, terminy, commity, dokumentacja i testy. Daty pochodzą z GitHuba (założenie zadania i merge do `main`). Stan na 28.11.2026, po merge’u wszystkich PR-ów sprintu i wdrożeniu na GitHub Pages.
 
 ## Zespół
 
@@ -13,7 +13,7 @@ Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, termi
 | norbertniemyjski-crypto | Norbert Niemyjski |
 | Fmoczydlowski | Filip Moczydłowski |
 
-Norbert Niemyjski i Filip Moczydłowski nie mieli zadań do 22.11.2026. Pierwsze zadania dostają w sprincie 23–29.11.2026.
+Norbert Niemyjski i Filip Moczydłowski nie mieli zadań do 22.11.2026. Pierwsze zadania dostali w sprincie 23–29.11.2026.
 
 ## Do 22.11.2026
 
@@ -174,7 +174,9 @@ Poza zakresem MVP, otwarte: <a href="https://github.com/gryczanm/schron-app/issu
 
 ## Sprint 23–29.11.2026
 
-Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/35">#35</a>. Każde zadanie zmienia inne pliki, więc można je robić równolegle. W każdym issue jest opis, po co jest zadanie i screen „przed”. Wykonawca dopisuje screen „po” i link do PR-a.
+Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/35">#35</a>. Każde zadanie zmienia inne pliki, więc można je robić równolegle. W każdym issue jest opis, po co jest zadanie, i screen „przed”. Po wykonaniu wykonawca dopisał w issue komentarz „Po wykonaniu” ze screenem „po” i linkiem do PR-a. Screeny obok siebie są w sekcji <a href="#przed-i-po">„Przed i po”</a> pod tabelą.
+
+Wszystkie PR-y sprintu (#42–#47) zostały zmergowane 28.11.2026 między 18:40 a 18:41. Ostatnie wdrożenie na GitHub Pages (po merge’u <a href="https://github.com/gryczanm/schron-app/commit/f484984">f484984</a>) <a href="https://github.com/gryczanm/schron-app/actions/runs/46171781517">zakończyło się sukcesem</a> o 18:41 i zawiera zmiany ze wszystkich zadań. Wcześniejsze uruchomienia dla merge’y #42–#45 zostały anulowane, bo zastąpiło je kolejne wdrożenie. Aplikacja: <a href="https://gryczanm.github.io/schron-app/">gryczanm.github.io/schron-app</a>.
 
 <table>
 <thead>
@@ -198,11 +200,12 @@ Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/35">#35</a>
 <li><a href="https://github.com/gryczanm/schron-app/issues/33">#33</a> <b>Dodanie języka angielskiego</b></li>
 <li><a href="https://github.com/gryczanm/schron-app/issues/34">#34</a> <b>Dodanie języka niemieckiego</b></li>
 </ul>
+(poza epikiem #35, zrobione przed jego założeniem)
 </td>
 <td>Kasia199797 - Katarzyna Milewska</td>
-<td>Zadania na GitHubie</td>
+<td>Zadania na GitHubie, commit bezpośrednio na <code>main</code> (bez PR-a)</td>
 <td>
-<b>28.11.2026</b> – założenie i wykonanie zadania
+<b>28.11.2026</b> – założenie i wykonanie zadania, wdrożenie na GitHub Pages
 </td>
 <td>
 <a href="https://github.com/gryczanm/schron-app/commit/339eb18">339eb18</a>
@@ -223,8 +226,8 @@ Zadanie na GitHubie, PR
 <a href="https://github.com/gryczanm/schron-app/pull/42">#42</a>, komentarz „Po wykonaniu” w issue
 </td>
 <td>
-<b>28.11.2026</b> – założenie zadania<br>
-<b>28.11.2026</b> – wykonanie, merge PR-a i wdrożenie na GitHub Pages
+<b>22.11.2026</b> – założenie zadania (w epiku <a href="https://github.com/gryczanm/schron-app/issues/24">#24</a>)<br>
+<b>28.11.2026</b> – przeniesienie do sprintu, wykonanie, merge PR-a i wdrożenie na GitHub Pages
 </td>
 <td>
 <a href="https://github.com/gryczanm/schron-app/commit/03223e3">03223e3</a><br>
@@ -232,10 +235,10 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/prowadzenie-przed.png">Screen „przed”</a><br>
-<a href="https://github.com/gryczanm/schron-app/blob/03223e3/docs/screeny/sprint-23-29-11/prowadzenie-po.png">Screen „po”: blokada ekranu w konsoli i testy</a>
+<a href="screeny/sprint-23-29-11/prowadzenie-po.png">Screen „po”: blokada ekranu w konsoli i testy</a>
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/blob/03223e3/src/ekran.test.ts">Testy blokady ekranu (Wake Lock)</a>
+<a href="../src/ekran.test.ts">Testy blokady ekranu (Wake Lock)</a>
 </td>
 </tr>
 
@@ -258,11 +261,11 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/panel-punktu-przed.png">Screen „przed”</a><br>
-<a href="https://github.com/gryczanm/schron-app/blob/8914c0b/docs/screeny/sprint-23-29-11/panel-punktu-udostepnij-po.png">Screen „po”: przycisk Udostępnij</a><br>
-<a href="https://github.com/gryczanm/schron-app/blob/8914c0b/docs/screeny/sprint-23-29-11/panel-punktu-skopiowano-po.png">Screen „po”: stan Skopiowano</a>
+<a href="screeny/sprint-23-29-11/panel-punktu-udostepnij-po.png">Screen „po”: przycisk Udostępnij</a><br>
+<a href="screeny/sprint-23-29-11/panel-punktu-skopiowano-po.png">Screen „po”: stan Skopiowano</a>
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/blob/8914c0b/src/udostepnianie.test.ts">Testy udostępniania i schowka</a>
+<a href="../src/udostepnianie.test.ts">Testy udostępniania i schowka</a>
 </td>
 </tr>
 
@@ -285,8 +288,8 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/panel-punktu-przed.png">Screen „przed”</a><br>
-<a href="https://github.com/gryczanm/schron-app/blob/ba5e15b/docs/screeny/sprint-23-29-11/wybrany-punkt-po.png">Screen „po”: pierścień wokół punktu</a><br>
-<a href="https://github.com/gryczanm/schron-app/blob/ba5e15b/docs/screeny/sprint-23-29-11/wybrany-punkt-po.gif">GIF „po”: animacja</a>
+<a href="screeny/sprint-23-29-11/wybrany-punkt-po.png">Screen „po”: pierścień wokół punktu</a><br>
+<a href="screeny/sprint-23-29-11/wybrany-punkt-po.gif">GIF „po”: animacja</a>
 </td>
 <td>
 brak (zmiana wizualna, sprawdzona screenem i GIF-em)
@@ -312,8 +315,8 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/ciemny-motyw-przed.png">Screen „przed”</a><br>
-<a href="https://github.com/gryczanm/schron-app/blob/3a69e30/docs/screeny/sprint-23-29-11/ciemny-motyw-po.png">Screen „po”: strona główna</a><br>
-<a href="https://github.com/gryczanm/schron-app/blob/3a69e30/docs/screeny/sprint-23-29-11/ciemny-motyw-mapa-po.png">Screen „po”: mapa i panel punktu</a>
+<a href="screeny/sprint-23-29-11/ciemny-motyw-po.png">Screen „po”: strona główna</a><br>
+<a href="screeny/sprint-23-29-11/ciemny-motyw-mapa-po.png">Screen „po”: mapa i panel punktu</a>
 </td>
 <td>
 brak (sam CSS, sprawdzony screenami)
@@ -339,10 +342,10 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/strona-glowna-przed.png">Screen „przed”</a><br>
-<a href="https://github.com/gryczanm/schron-app/blob/ffc7066/docs/screeny/sprint-23-29-11/strona-glowna-po.png">Screen „po”: pasek udziałów Dostępności</a>
+<a href="screeny/sprint-23-29-11/strona-glowna-po.png">Screen „po”: pasek udziałów Dostępności</a>
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/blob/ffc7066/src/udzialy.test.ts">Testy wyliczania udziałów Dostępności</a>
+<a href="../src/udzialy.test.ts">Testy wyliczania udziałów Dostępności</a>
 </td>
 </tr>
 
@@ -354,16 +357,104 @@ Zadanie na GitHubie, PR
 <td>
 Zadanie na GitHubie, PR
 <a href="https://github.com/gryczanm/schron-app/pull/41">#41</a>,
-<a href="https://github.com/gryczanm/schron-app/pull/47">#47</a>
+<a href="https://github.com/gryczanm/schron-app/pull/47">#47</a>,
+<a href="https://github.com/gryczanm/schron-app/pull/48">#48</a>
 </td>
 <td>
 <b>28.11.2026</b> – sekcja sprintu, wykonawcy z imionami, skład zespołu<br>
-<b>28.11.2026</b> – uzupełnienie o PR-y, commity, screeny „po”, testy i daty merge’u
+<b>28.11.2026</b> – uzupełnienie o PR-y, commity, screeny „po”, testy i daty merge’u<br>
+<b>28.11.2026</b> – sprawdzenie z GitHubem, sekcja „Przed i po”, stan wdrożenia
 </td>
-<td>gałąź <code>docs/sprint-23-29-11</code></td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/c434515">c434515</a> (screeny „przed”)<br>
+<a href="https://github.com/gryczanm/schron-app/commit/6aad2b9">6aad2b9</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/ed3600a">ed3600a</a> (merge PR #41)<br>
+<a href="https://github.com/gryczanm/schron-app/commit/61071bb">61071bb</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/73a8464">73a8464</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/f484984">f484984</a> (merge PR #47)
+</td>
 <td><a href="raport-zadan.md">Raport wykonania zadań</a></td>
 <td>nie dotyczy</td>
 </tr>
 
 </tbody>
+</table>
+
+## Przed i po
+
+Zmiany ze sprintu 23–29.11.2026 na screenach. Po lewej stan przed zadaniem, po prawej po merge’u. Opisy pochodzą z komentarzy „Po wykonaniu” w issues.
+
+### #27 Ekran nie gaśnie podczas Prowadzenia
+
+**Wykonawca:** Damian777-programmer - Damian Przedlacki
+
+Podczas Prowadzenia aplikacja trzyma blokadę ekranu (Screen Wake Lock API), więc telefon nie gaśnie w drodze do punktu schronienia i użytkownik nie traci strzałki ani odległości. Po „×” albo Escape blokada jest zwalniana, a bez wsparcia API aplikacja działa jak dotąd.
+
+<table>
+<tr><th>Przed</th><th>Po</th></tr>
+<tr>
+<td><img src="screeny/sprint-23-29-11/prowadzenie-przed.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/prowadzenie-po.png" width="250"></td>
+</tr>
+</table>
+
+Na screenie „po” widać konsolę Chrome z aktywną blokadą `'screen'` i przechodzące testy.
+
+### #36 Przycisk „Udostępnij” w panelu punktu
+
+**Wykonawca:** Kasia199797 - Katarzyna Milewska
+
+Panel punktu ma przycisk „Udostępnij”: na telefonie otwiera systemowe okno udostępniania z adresem i linkiem do trasy, a bez Web Share kopiuje je do schowka i pokazuje „Skopiowano”. Adres punktu spotkania da się wysłać rodzinie jednym dotknięciem, bez przepisywania.
+
+<table>
+<tr><th>Przed</th><th>Po</th><th>Po (schowek)</th></tr>
+<tr>
+<td><img src="screeny/sprint-23-29-11/panel-punktu-przed.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/panel-punktu-udostepnij-po.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/panel-punktu-skopiowano-po.png" width="250"></td>
+</tr>
+</table>
+
+### #37 Pulsujący wybrany punkt na mapie
+
+**Wykonawca:** norbertniemyjski-crypto - Norbert Niemyjski
+
+Wybrany punkt ma pierścień w kolorze swojej Dostępności, który co ok. 1,5 s rośnie i znika, więc od razu widać, który punkt jest otwarty, nawet gdy obok leżą inne. Animacja działa tylko wtedy, gdy coś jest wybrane, a przy „ogranicz ruch” pierścień jest statyczny.
+
+<table>
+<tr><th>Przed</th><th>Po</th><th>Po (animacja)</th></tr>
+<tr>
+<td><img src="screeny/sprint-23-29-11/panel-punktu-przed.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/wybrany-punkt-po.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/wybrany-punkt-po.gif" width="250"></td>
+</tr>
+</table>
+
+### #38 Ciemny motyw
+
+**Wykonawca:** Fmoczydlowski - Filip Moczydłowski
+
+Gdy telefon albo komputer jest w trybie ciemnym, strona główna, panele, legenda i przyciski przechodzą na ciemne kolory. Jasny ekran nie oślepia podczas nocnego alarmu, a teksty mają kontrast od 5.5:1 do 14.5:1.
+
+<table>
+<tr><th>Przed</th><th>Po</th><th>Po (mapa)</th></tr>
+<tr>
+<td><img src="screeny/sprint-23-29-11/ciemny-motyw-przed.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/ciemny-motyw-po.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/ciemny-motyw-mapa-po.png" width="250"></td>
+</tr>
+</table>
+
+### #39 Animowane statystyki na stronie głównej
+
+**Wykonawca:** marcelplonarepo - marcelplona
+
+Pod liczbą „Wszystkie” jest pasek proporcji trzech Dostępności (22% / 9% / 69%), więc od razu widać, że większość punktów to „Na żądanie”, czyli zwykle zamknięte. Liczniki po wczytaniu danych narastają od 0 w ok. 1 s, a przy „ogranicz ruch” są od razu końcowe.
+
+<table>
+<tr><th>Przed</th><th>Po</th></tr>
+<tr>
+<td><img src="screeny/sprint-23-29-11/strona-glowna-przed.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/strona-glowna-po.png" width="250"></td>
+</tr>
 </table>
