@@ -18,6 +18,12 @@ const JEST_KLASTREM: ExpressionSpecification = ['has', 'point_count'];
 const KOLOR_PUNKTU: ExpressionSpecification = ['match', ['get', 'd'], 0, KOLOR_DOSTEPNOSCI[0], 1, KOLOR_DOSTEPNOSCI[1], KOLOR_DOSTEPNOSCI[2]];
 const CIEMNY = '#0f172a';
 
+// Pulsujący pierścień wybranego punktu: promień jako wielokrotność promienia punktu, przezroczystość maleje.
+const CYKL_PULSU_MS = 1500;
+const OGRANICZ_RUCH = '(prefers-reduced-motion: reduce)';
+const promienPulsu = (k: number): ExpressionSpecification => ['interpolate', ['linear'], ['zoom'], 10, 9 * k, 17, 14 * k];
+const PULS_STATYCZNY = { skala: 1.8, krycie: 0.35 }; // przy „ogranicz ruch”: pierścień stoi w miejscu
+
 type Wlasciwosci = {
   geojson?: FeatureCollection<Point>;
   wybrany: Punkt | null;
@@ -150,6 +156,19 @@ export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centruj
       {/* Osobne źródło bez klastrów: wybrany punkt leży nad klastrami i jest widoczny też po oddaleniu. */}
       {wybrany && (
         <Source id="wybrany" type="geojson" data={{ type: 'Point', coordinates: [wybrany.lng, wybrany.lat] }}>
+          {/* Pierścień pod punktem; promień i krycie zmienia Puls. */}
+          <Layer
+            id="wybrany-puls"
+            type="circle"
+            paint={{
+              'circle-color': KOLOR_DOSTEPNOSCI[wybrany.d],
+              'circle-radius': promienPulsu(PULS_STATYCZNY.skala),
+              'circle-opacity': PULS_STATYCZNY.krycie,
+              'circle-stroke-color': KOLOR_DOSTEPNOSCI[wybrany.d],
+              'circle-stroke-width': 2,
+              'circle-stroke-opacity': PULS_STATYCZNY.krycie,
+            }}
+          />
           <Layer
             id="wybrany"
             type="circle"
@@ -162,9 +181,48 @@ export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centruj
           />
         </Source>
       )}
+      {wybrany && <Puls />}
       {children}
     </Map>
   );
+}
+
+// Animuje pierścień wybranego punktu. Montowany tylko, gdy coś jest wybrane, więc bez wyboru pętla nie działa.
+function Puls() {
+  const { current: m } = useMap();
+  const ogranicz = useOgraniczRuch();
+  useEffect(() => {
+    if (!m) return;
+    const ustaw = (skala: number, krycie: number) => {
+      const mapa = m.getMap();
+      if (!mapa.getLayer('wybrany-puls')) return; // warstwa mogła jeszcze nie powstać albo już zniknąć
+      mapa.setPaintProperty('wybrany-puls', 'circle-radius', promienPulsu(skala));
+      mapa.setPaintProperty('wybrany-puls', 'circle-opacity', krycie);
+      mapa.setPaintProperty('wybrany-puls', 'circle-stroke-opacity', krycie);
+    };
+    if (ogranicz) return void ustaw(PULS_STATYCZNY.skala, PULS_STATYCZNY.krycie);
+    let klatka = 0;
+    const krok = (czas: number) => {
+      const t = (czas % CYKL_PULSU_MS) / CYKL_PULSU_MS; // 0..1 w obrębie cyklu
+      ustaw(1 + 2 * t, 0.6 * (1 - t));
+      klatka = requestAnimationFrame(krok);
+    };
+    klatka = requestAnimationFrame(krok);
+    return () => cancelAnimationFrame(klatka);
+  }, [m, ogranicz]);
+  return null;
+}
+
+// Śledzi systemowe „ogranicz ruch”, także gdy użytkownik przełączy je przy otwartej aplikacji.
+function useOgraniczRuch() {
+  const [ogranicz, setOgranicz] = useState(() => matchMedia(OGRANICZ_RUCH).matches);
+  useEffect(() => {
+    const zapytanie = matchMedia(OGRANICZ_RUCH);
+    const zmiana = () => setOgranicz(zapytanie.matches);
+    zapytanie.addEventListener('change', zmiana);
+    return () => zapytanie.removeEventListener('change', zmiana);
+  }, []);
+  return ogranicz;
 }
 
 // Zgłasza prostokąt widoku od razu i po każdym zakończonym ruchu mapy. Nie czeka na load,
