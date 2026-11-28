@@ -224,10 +224,11 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <b>28.11.2026</b> – założenie zadania<br>
-<b>28.11.2026</b> – wykonanie, PR otwarty (czeka na merge)
+<b>28.11.2026</b> – wykonanie, merge PR-a i wdrożenie na GitHub Pages
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/commit/03223e3">03223e3</a>
+<a href="https://github.com/gryczanm/schron-app/commit/03223e3">03223e3</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/fad8fa0">fad8fa0</a> (merge PR #42)
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/prowadzenie-przed.png">Screen „przed”</a><br>
@@ -249,10 +250,11 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <b>28.11.2026</b> – założenie zadania<br>
-<b>28.11.2026</b> – wykonanie, PR otwarty (czeka na merge)
+<b>28.11.2026</b> – wykonanie, merge PR-a i wdrożenie na GitHub Pages
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/commit/8914c0b">8914c0b</a>
+<a href="https://github.com/gryczanm/schron-app/commit/8914c0b">8914c0b</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/6a0f094">6a0f094</a> (merge PR #43)
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/panel-punktu-przed.png">Screen „przed”</a><br>
@@ -275,10 +277,11 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <b>28.11.2026</b> – założenie zadania<br>
-<b>28.11.2026</b> – wykonanie, PR otwarty (czeka na merge)
+<b>28.11.2026</b> – wykonanie, merge PR-a i wdrożenie na GitHub Pages
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/commit/ba5e15b">ba5e15b</a>
+<a href="https://github.com/gryczanm/schron-app/commit/ba5e15b">ba5e15b</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/1b0f629">1b0f629</a> (merge PR #46)
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/panel-punktu-przed.png">Screen „przed”</a><br>
@@ -301,10 +304,11 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <b>28.11.2026</b> – założenie zadania<br>
-<b>28.11.2026</b> – wykonanie, PR otwarty (czeka na merge)
+<b>28.11.2026</b> – wykonanie, merge PR-a i wdrożenie na GitHub Pages
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/commit/3a69e30">3a69e30</a>
+<a href="https://github.com/gryczanm/schron-app/commit/3a69e30">3a69e30</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/b3a964e">b3a964e</a> (merge PR #45)
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/ciemny-motyw-przed.png">Screen „przed”</a><br>
@@ -327,10 +331,11 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <b>28.11.2026</b> – założenie zadania<br>
-<b>28.11.2026</b> – wykonanie, PR otwarty (czeka na merge)
+<b>28.11.2026</b> – wykonanie, merge PR-a i wdrożenie na GitHub Pages
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/commit/ffc7066">ffc7066</a>
+<a href="https://github.com/gryczanm/schron-app/commit/ffc7066">ffc7066</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/7243999">7243999</a> (merge PR #44)
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/strona-glowna-przed.png">Screen „przed”</a><br>
@@ -348,11 +353,12 @@ Zadanie na GitHubie, PR
 <td>gryczanm - Mateusz Gryczan</td>
 <td>
 Zadanie na GitHubie, PR
-<a href="https://github.com/gryczanm/schron-app/pull/41">#41</a>
+<a href="https://github.com/gryczanm/schron-app/pull/41">#41</a>,
+<a href="https://github.com/gryczanm/schron-app/pull/47">#47</a>
 </td>
 <td>
 <b>28.11.2026</b> – sekcja sprintu, wykonawcy z imionami, skład zespołu<br>
-<b>28.11.2026</b> – uzupełnienie o PR-y, commity, screeny „po” i testy
+<b>28.11.2026</b> – uzupełnienie o PR-y, commity, screeny „po”, testy i daty merge’u
 </td>
 <td>gałąź <code>docs/sprint-23-29-11</code></td>
 <td><a href="raport-zadan.md">Raport wykonania zadań</a></td>
