@@ -194,7 +194,11 @@ Termin sprintu: od niedzieli 22.11.2026 do niedzieli 29.11.2026. Wszystkie PR-y 
 <td>
 <a href="https://github.com/gryczanm/schron-app/commit/339eb18">339eb18</a>
 </td>
-<td>brak</td>
+<td>
+<a href="screeny/sprint-23-29-11/jezyki-przed.png">Screen „przed”</a><br>
+<a href="screeny/sprint-23-29-11/jezyki-en-po.png">Screen „po”: angielski</a><br>
+<a href="screeny/sprint-23-29-11/jezyki-de-po.png">Screen „po”: niemiecki</a>
+</td>
 </tr>
 
 <tr>
@@ -342,6 +346,23 @@ Zadanie na GitHubie, PR
 ## Przed i po
 
 Zmiany ze sprintu 22–29.11.2026 na screenach. Po lewej stan przed zadaniem, po prawej po merge’u. Opisy pochodzą z komentarzy „Po wykonaniu” w issues. Screeny „po” zrobiono 28.11.2026 na wdrożonej aplikacji <a href="https://gryczanm.github.io/schron-app/">gryczanm.github.io/schron-app</a> (GitHub Pages, commit <code>02b0fb2</code>), w tym samym widoku i rozmiarze telefonu co screeny „przed”.
+
+### #31 Dodanie tłumaczeń UI aplikacji
+
+**Wykonawca:** Katarzyna Milewska
+
+Na stronie głównej i w panelu „i” jest przełącznik języka PL/EN/DE, a wybrany język zostaje zapamiętany. Teksty interfejsu, format liczb i poradnik „Co robić w razie alarmu” są przetłumaczone na angielski (#33) i niemiecki (#34). Polski (#32) zostaje domyślny. Dzięki temu z aplikacji mogą korzystać osoby, które nie znają polskiego.
+
+<table>
+<tr><th>Przed (tylko polski)</th><th>Po: angielski</th><th>Po: niemiecki</th></tr>
+<tr>
+<td><img src="screeny/sprint-23-29-11/jezyki-przed.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/jezyki-en-po.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/jezyki-de-po.png" width="250"></td>
+</tr>
+</table>
+
+Screen „przed” pokazuje aplikację sprzed commita <code>339eb18</code>, bez przełącznika języka. Screeny „po” zrobiono na GitHub Pages. Widać na nich też pasek udziałów z #39, bo to aktualna wersja aplikacji.
 
 ### #27 Ekran nie gaśnie podczas Prowadzenia
 
