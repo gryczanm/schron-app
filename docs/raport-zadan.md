@@ -215,7 +215,8 @@ Zadanie na GitHubie, PR
 </td>
 <td>
 <a href="screeny/sprint-23-29-11/prowadzenie-przed.png">Screen „przed”</a><br>
-<a href="screeny/sprint-23-29-11/prowadzenie-po.png">Screen „po”: blokada ekranu w konsoli i testy</a>
+<a href="screeny/sprint-23-29-11/prowadzenie-po.png">Screen „po”: Prowadzenie na GitHub Pages</a><br>
+<a href="screeny/sprint-23-29-11/prowadzenie-po-wake-lock.png">Blokada ekranu w konsoli i testy</a>
 </td>
 </tr>
 
@@ -340,7 +341,7 @@ Zadanie na GitHubie, PR
 
 ## Przed i po
 
-Zmiany ze sprintu 22–29.11.2026 na screenach. Po lewej stan przed zadaniem, po prawej po merge’u. Opisy pochodzą z komentarzy „Po wykonaniu” w issues.
+Zmiany ze sprintu 22–29.11.2026 na screenach. Po lewej stan przed zadaniem, po prawej po merge’u. Opisy pochodzą z komentarzy „Po wykonaniu” w issues. Screeny „po” zrobiono 28.11.2026 na wdrożonej aplikacji <a href="https://gryczanm.github.io/schron-app/">gryczanm.github.io/schron-app</a> (GitHub Pages, commit <code>02b0fb2</code>), w tym samym widoku i rozmiarze telefonu co screeny „przed”.
 
 ### #27 Ekran nie gaśnie podczas Prowadzenia
 
@@ -356,13 +357,13 @@ Podczas Prowadzenia aplikacja trzyma blokadę ekranu (Screen Wake Lock API), wi�
 </tr>
 </table>
 
-Na screenie „po” widać konsolę Chrome z aktywną blokadą `'screen'` i przechodzące testy.
+Blokady ekranu nie widać na zwykłym screenie. Sprawdzono ją na GitHub Pages: w trakcie Prowadzenia przeglądarka trzyma blokadę `screen` (`released: false`), a po Escape blokada jest zwolniona (`released: true`). Konsola i testy: <a href="screeny/sprint-23-29-11/prowadzenie-po-wake-lock.png">prowadzenie-po-wake-lock.png</a>.
 
 ### #36 Przycisk „Udostępnij” w panelu punktu
 
 **Wykonawca:** Katarzyna Milewska
 
-Panel punktu ma przycisk „Udostępnij”: na telefonie otwiera systemowe okno udostępniania z adresem i linkiem do trasy, a bez Web Share kopiuje je do schowka i pokazuje „Skopiowano”. Adres punktu spotkania da się wysłać rodzinie jednym dotknięciem, bez przepisywania.
+Panel punktu ma przycisk „Udostępnij”: na telefonie otwiera systemowe okno udostępniania z adresem i linkiem do trasy, a bez Web Share kopiuje je do schowka i pokazuje „Skopiowano”. Adres punktu spotkania da się wysłać rodzinie jednym dotknięciem, bez przepisywania. Screen „Skopiowano” zrobiono w przeglądarce bez Web Share (np. Firefox na komputerze).
 
 <table>
 <tr><th>Przed</th><th>Po</th><th>Po (schowek)</th></tr>
@@ -377,7 +378,7 @@ Panel punktu ma przycisk „Udostępnij”: na telefonie otwiera systemowe okno 
 
 **Wykonawca:** Norbert Niemyjski
 
-Wybrany punkt ma pierścień w kolorze swojej Dostępności, który co ok. 1,5 s rośnie i znika, więc od razu widać, który punkt jest otwarty, nawet gdy obok leżą inne. Animacja działa tylko wtedy, gdy coś jest wybrane, a przy „ogranicz ruch” pierścień jest statyczny.
+Wybrany punkt ma pierścień w kolorze swojej Dostępności, który co ok. 1,5 s rośnie i znika, więc od razu widać, który punkt jest otwarty, nawet gdy obok leżą inne. Animacja działa tylko wtedy, gdy coś jest wybrane, a przy „ogranicz ruch” pierścień jest statyczny. Screen „po” pokazuje ten statyczny pierścień (z włączonym „ogranicz ruch”), bo na pojedynczym screenie animacji nie widać. Ruch widać na GIF-ie.
 
 <table>
 <tr><th>Przed</th><th>Po</th><th>Po (animacja)</th></tr>
