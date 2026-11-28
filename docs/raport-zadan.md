@@ -194,7 +194,11 @@ Termin sprintu: od niedzieli 22.11.2026 do niedzieli 29.11.2026. Wszystkie PR-y 
 <td>
 <a href="https://github.com/gryczanm/schron-app/commit/339eb18">339eb18</a>
 </td>
-<td>brak</td>
+<td>
+<a href="screeny/sprint-23-29-11/jezyki-przed.png">Screen „przed”: tylko polski</a><br>
+<a href="screeny/sprint-23-29-11/jezyki-en-po.png">Screen „po”: angielski</a><br>
+<a href="screeny/sprint-23-29-11/jezyki-de-po.png">Screen „po”: niemiecki</a>
+</td>
 </tr>
 
 <tr>
@@ -341,6 +345,25 @@ Zadanie na GitHubie, PR
 ## Przed i po
 
 Zmiany ze sprintu 22–29.11.2026 na screenach. Po lewej stan przed zadaniem, po prawej po merge’u. Opisy pochodzą z komentarzy „Po wykonaniu” w issues.
+
+Tłumaczenia Katarzyny Milewskiej (#31) weszły 28.11.2026 rano, przed pozostałymi zadaniami sprintu. Dlatego przyciski PL/EN/DE widać już na screenach „przed” do #27–#39. Stan sprzed tłumaczeń pokazuje pierwsza para screenów.
+
+### #31 Dodanie tłumaczeń UI aplikacji
+
+**Wykonawca:** Katarzyna Milewska
+
+Na stronie głównej i w panelu „i” jest przełącznik języka PL/EN/DE. Teksty interfejsu, liczby i poradnik „Co robić w razie alarmu” są przetłumaczone na angielski i niemiecki (#32, #33, #34), a wybrany język zostaje zapamiętany. Z aplikacji mogą korzystać osoby, które nie znają polskiego, np. obcokrajowcy mieszkający w Polsce.
+
+<table>
+<tr><th>Przed</th><th>Po (angielski)</th><th>Po (niemiecki)</th></tr>
+<tr>
+<td><img src="screeny/sprint-23-29-11/jezyki-przed.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/jezyki-en-po.png" width="250"></td>
+<td><img src="screeny/sprint-23-29-11/jezyki-de-po.png" width="250"></td>
+</tr>
+</table>
+
+Screen „przed” to wersja z commita <a href="https://github.com/gryczanm/schron-app/commit/45a67b3">45a67b3</a>, a screeny „po” to wersja z commita <a href="https://github.com/gryczanm/schron-app/commit/339eb18">339eb18</a>.
 
 ### #27 Ekran nie gaśnie podczas Prowadzenia
 
