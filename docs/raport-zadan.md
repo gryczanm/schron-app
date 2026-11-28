@@ -1,6 +1,6 @@
 # Raport wykonania zadań
 
-Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, terminy, commity, dokumentacja i testy. Daty pochodzą z GitHuba (założenie zadania i merge do `main`). Stan na 28.11.2026.
+Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, terminy, commity, dokumentacja i testy. Daty pochodzą z GitHuba (założenie zadania i merge do `main`). Stan na 28.11.2026 (wieczór).
 
 ## Zespół
 
@@ -137,7 +137,7 @@ Zadania i przeglądy na GitHubie, PR-y:
 <ul>
 <li><a href="https://github.com/gryczanm/schron-app/issues/25">#25</a> <b>Najbliższy punkt schronienia</b> (otwarte)</li>
 <li><a href="https://github.com/gryczanm/schron-app/issues/26">#26</a> <b>Mapa okolicy i trasa po ulicach bez internetu</b> (otwarte)</li>
-<li><a href="https://github.com/gryczanm/schron-app/issues/27">#27</a> <b>Ekran nie gaśnie podczas Prowadzenia</b> (otwarte)</li>
+<li><a href="https://github.com/gryczanm/schron-app/issues/27">#27</a> <b>Ekran nie gaśnie podczas Prowadzenia</b> (przeniesione do sprintu 23–29.11.2026)</li>
 <li><a href="https://github.com/gryczanm/schron-app/issues/28">#28</a> <b>Prowadzenie w innych językach</b> (otwarte)</li>
 </ul>
 </td>
@@ -218,14 +218,24 @@ Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/35">#35</a>
 <a href="https://github.com/gryczanm/schron-app/issues/27">#27</a> <b>Ekran nie gaśnie podczas Prowadzenia</b>
 </td>
 <td>Damian777-programmer - Damian Przedlacki</td>
-<td>Zadanie na GitHubie (w toku)</td>
 <td>
-<b>28.11.2026</b> – przydział w sprincie<br>
-<b>29.11.2026</b> – termin wykonania
+Zadanie na GitHubie, PR
+<a href="https://github.com/gryczanm/schron-app/pull/42">#42</a>, komentarz „Po wykonaniu” w issue
 </td>
-<td>do uzupełnienia</td>
-<td><a href="screeny/sprint-23-29-11/prowadzenie-przed.png">Screen „przed”</a></td>
-<td>do uzupełnienia</td>
+<td>
+<b>28.11.2026</b> – założenie zadania<br>
+<b>28.11.2026</b> – wykonanie, PR otwarty (czeka na merge)
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/03223e3">03223e3</a>
+</td>
+<td>
+<a href="screeny/sprint-23-29-11/prowadzenie-przed.png">Screen „przed”</a><br>
+<a href="https://github.com/gryczanm/schron-app/blob/03223e3/docs/screeny/sprint-23-29-11/prowadzenie-po.png">Screen „po”: blokada ekranu w konsoli i testy</a>
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/blob/03223e3/src/ekran.test.ts">Testy blokady ekranu (Wake Lock)</a>
+</td>
 </tr>
 
 <tr>
@@ -233,14 +243,25 @@ Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/35">#35</a>
 <a href="https://github.com/gryczanm/schron-app/issues/36">#36</a> <b>Przycisk „Udostępnij” w panelu punktu</b>
 </td>
 <td>Kasia199797 - Katarzyna Milewska</td>
-<td>Zadanie na GitHubie (w toku)</td>
+<td>
+Zadanie na GitHubie, PR
+<a href="https://github.com/gryczanm/schron-app/pull/43">#43</a>, komentarz „Po wykonaniu” w issue
+</td>
 <td>
 <b>28.11.2026</b> – założenie zadania<br>
-<b>29.11.2026</b> – termin wykonania
+<b>28.11.2026</b> – wykonanie, PR otwarty (czeka na merge)
 </td>
-<td>do uzupełnienia</td>
-<td><a href="screeny/sprint-23-29-11/panel-punktu-przed.png">Screen „przed”</a></td>
-<td>do uzupełnienia</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/8914c0b">8914c0b</a>
+</td>
+<td>
+<a href="screeny/sprint-23-29-11/panel-punktu-przed.png">Screen „przed”</a><br>
+<a href="https://github.com/gryczanm/schron-app/blob/8914c0b/docs/screeny/sprint-23-29-11/panel-punktu-udostepnij-po.png">Screen „po”: przycisk Udostępnij</a><br>
+<a href="https://github.com/gryczanm/schron-app/blob/8914c0b/docs/screeny/sprint-23-29-11/panel-punktu-skopiowano-po.png">Screen „po”: stan Skopiowano</a>
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/blob/8914c0b/src/udostepnianie.test.ts">Testy udostępniania i schowka</a>
+</td>
 </tr>
 
 <tr>
@@ -248,14 +269,25 @@ Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/35">#35</a>
 <a href="https://github.com/gryczanm/schron-app/issues/37">#37</a> <b>Pulsujący wybrany punkt na mapie</b>
 </td>
 <td>norbertniemyjski-crypto - Norbert Niemyjski</td>
-<td>Zadanie na GitHubie (w toku)</td>
+<td>
+Zadanie na GitHubie, PR
+<a href="https://github.com/gryczanm/schron-app/pull/46">#46</a>, komentarz „Po wykonaniu” w issue
+</td>
 <td>
 <b>28.11.2026</b> – założenie zadania<br>
-<b>29.11.2026</b> – termin wykonania
+<b>28.11.2026</b> – wykonanie, PR otwarty (czeka na merge)
 </td>
-<td>do uzupełnienia</td>
-<td><a href="screeny/sprint-23-29-11/panel-punktu-przed.png">Screen „przed”</a></td>
-<td>do uzupełnienia</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/ba5e15b">ba5e15b</a>
+</td>
+<td>
+<a href="screeny/sprint-23-29-11/panel-punktu-przed.png">Screen „przed”</a><br>
+<a href="https://github.com/gryczanm/schron-app/blob/ba5e15b/docs/screeny/sprint-23-29-11/wybrany-punkt-po.png">Screen „po”: pierścień wokół punktu</a><br>
+<a href="https://github.com/gryczanm/schron-app/blob/ba5e15b/docs/screeny/sprint-23-29-11/wybrany-punkt-po.gif">GIF „po”: animacja</a>
+</td>
+<td>
+brak (zmiana wizualna, sprawdzona screenem i GIF-em)
+</td>
 </tr>
 
 <tr>
@@ -263,14 +295,25 @@ Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/35">#35</a>
 <a href="https://github.com/gryczanm/schron-app/issues/38">#38</a> <b>Ciemny motyw</b>
 </td>
 <td>Fmoczydlowski - Filip Moczydłowski</td>
-<td>Zadanie na GitHubie (w toku)</td>
+<td>
+Zadanie na GitHubie, PR
+<a href="https://github.com/gryczanm/schron-app/pull/45">#45</a>, komentarz „Po wykonaniu” w issue
+</td>
 <td>
 <b>28.11.2026</b> – założenie zadania<br>
-<b>29.11.2026</b> – termin wykonania
+<b>28.11.2026</b> – wykonanie, PR otwarty (czeka na merge)
 </td>
-<td>do uzupełnienia</td>
-<td><a href="screeny/sprint-23-29-11/ciemny-motyw-przed.png">Screen „przed”</a></td>
-<td>do uzupełnienia</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/3a69e30">3a69e30</a>
+</td>
+<td>
+<a href="screeny/sprint-23-29-11/ciemny-motyw-przed.png">Screen „przed”</a><br>
+<a href="https://github.com/gryczanm/schron-app/blob/3a69e30/docs/screeny/sprint-23-29-11/ciemny-motyw-po.png">Screen „po”: strona główna</a><br>
+<a href="https://github.com/gryczanm/schron-app/blob/3a69e30/docs/screeny/sprint-23-29-11/ciemny-motyw-mapa-po.png">Screen „po”: mapa i panel punktu</a>
+</td>
+<td>
+brak (sam CSS, sprawdzony screenami)
+</td>
 </tr>
 
 <tr>
@@ -278,14 +321,24 @@ Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/35">#35</a>
 <a href="https://github.com/gryczanm/schron-app/issues/39">#39</a> <b>Animowane statystyki na stronie głównej</b>
 </td>
 <td>marcelplonarepo - marcelplona</td>
-<td>Zadanie na GitHubie (w toku)</td>
+<td>
+Zadanie na GitHubie, PR
+<a href="https://github.com/gryczanm/schron-app/pull/44">#44</a>, komentarz „Po wykonaniu” w issue
+</td>
 <td>
 <b>28.11.2026</b> – założenie zadania<br>
-<b>29.11.2026</b> – termin wykonania
+<b>28.11.2026</b> – wykonanie, PR otwarty (czeka na merge)
 </td>
-<td>do uzupełnienia</td>
-<td><a href="screeny/sprint-23-29-11/strona-glowna-przed.png">Screen „przed”</a></td>
-<td>do uzupełnienia</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/ffc7066">ffc7066</a>
+</td>
+<td>
+<a href="screeny/sprint-23-29-11/strona-glowna-przed.png">Screen „przed”</a><br>
+<a href="https://github.com/gryczanm/schron-app/blob/ffc7066/docs/screeny/sprint-23-29-11/strona-glowna-po.png">Screen „po”: pasek udziałów Dostępności</a>
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/blob/ffc7066/src/udzialy.test.ts">Testy wyliczania udziałów Dostępności</a>
+</td>
 </tr>
 
 <tr>
@@ -293,12 +346,15 @@ Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/35">#35</a>
 <a href="https://github.com/gryczanm/schron-app/issues/40">#40</a> <b>Raport wykonania zadań: sprint 23–29.11.2026</b>
 </td>
 <td>gryczanm - Mateusz Gryczan</td>
-<td>Zadanie na GitHubie, PR z tym raportem</td>
+<td>
+Zadanie na GitHubie, PR
+<a href="https://github.com/gryczanm/schron-app/pull/41">#41</a>
+</td>
 <td>
 <b>28.11.2026</b> – sekcja sprintu, wykonawcy z imionami, skład zespołu<br>
-<b>29.11.2026</b> – uzupełnienie po zamknięciu zadań sprintu
+<b>28.11.2026</b> – uzupełnienie o PR-y, commity, screeny „po” i testy
 </td>
-<td>ten plik</td>
+<td>gałąź <code>docs/sprint-23-29-11</code></td>
 <td><a href="raport-zadan.md">Raport wykonania zadań</a></td>
 <td>nie dotyczy</td>
 </tr>
