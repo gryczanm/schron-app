@@ -187,7 +187,7 @@ Termin sprintu: od niedzieli 22.11.2026 do niedzieli 29.11.2026. Wszystkie PR-y 
 (poza epikiem #35, zrobione przed jego założeniem)
 </td>
 <td>Katarzyna Milewska</td>
-<td>Zadania na GitHubie, commit bezpośrednio na <code>main</code> (bez PR-a)</td>
+<td>Zadania na GitHubie, commit bezpośrednio na <code>main</code> (bez PR-a), komentarz „Po wykonaniu” w issue</td>
 <td>
 <b>22.11.2026 – 29.11.2026</b>
 </td>
