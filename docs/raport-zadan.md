@@ -13,7 +13,7 @@ Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, termi
 | norbertniemyjski-crypto | Norbert Niemyjski |
 | Fmoczydlowski | Filip Moczydłowski |
 
-Norbert Niemyjski i Filip Moczydłowski nie mieli zadań do 22.11.2026. Pierwsze zadania dostali w sprincie 23–29.11.2026.
+Norbert Niemyjski i Filip Moczydłowski nie mieli zadań do 22.11.2026. Pierwsze zadania dostali w sprincie 22–29.11.2026.
 
 ## Do 22.11.2026
 
@@ -125,7 +125,7 @@ Zadania i przeglądy na GitHubie, PR-y:
 <ul>
 <li><a href="https://github.com/gryczanm/schron-app/issues/25">#25</a> <b>Najbliższy punkt schronienia</b> (otwarte)</li>
 <li><a href="https://github.com/gryczanm/schron-app/issues/26">#26</a> <b>Mapa okolicy i trasa po ulicach bez internetu</b> (otwarte)</li>
-<li><a href="https://github.com/gryczanm/schron-app/issues/27">#27</a> <b>Ekran nie gaśnie podczas Prowadzenia</b> (przeniesione do sprintu 23–29.11.2026)</li>
+<li><a href="https://github.com/gryczanm/schron-app/issues/27">#27</a> <b>Ekran nie gaśnie podczas Prowadzenia</b> (przeniesione do sprintu 22–29.11.2026)</li>
 <li><a href="https://github.com/gryczanm/schron-app/issues/28">#28</a> <b>Prowadzenie w innych językach</b> (otwarte)</li>
 </ul>
 </td>
@@ -157,7 +157,7 @@ Zadanie na GitHubie, PR
 
 Poza zakresem MVP, otwarte: <a href="https://github.com/gryczanm/schron-app/issues/10">#10</a> Wyszukiwarka miejscowości i gmin offline.
 
-## Sprint 23–29.11.2026
+## Sprint 22–29.11.2026
 
 Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/35">#35</a>. Każde zadanie zmienia inne pliki, więc można je robić równolegle. W każdym issue jest opis, po co jest zadanie, i screen „przed”. Po wykonaniu wykonawca dopisał w issue komentarz „Po wykonaniu” ze screenem „po” i linkiem do PR-a. Screeny obok siebie są w sekcji <a href="#przed-i-po">„Przed i po”</a> pod tabelą.
 
@@ -312,7 +312,7 @@ Zadanie na GitHubie, PR
 
 <tr>
 <td>
-<a href="https://github.com/gryczanm/schron-app/issues/40">#40</a> <b>Raport wykonania zadań: sprint 23–29.11.2026</b>
+<a href="https://github.com/gryczanm/schron-app/issues/40">#40</a> <b>Raport wykonania zadań: sprint 22–29.11.2026</b>
 </td>
 <td>Mateusz Gryczan</td>
 <td>
@@ -340,7 +340,7 @@ Zadanie na GitHubie, PR
 
 ## Przed i po
 
-Zmiany ze sprintu 23–29.11.2026 na screenach. Po lewej stan przed zadaniem, po prawej po merge’u. Opisy pochodzą z komentarzy „Po wykonaniu” w issues.
+Zmiany ze sprintu 22–29.11.2026 na screenach. Po lewej stan przed zadaniem, po prawej po merge’u. Opisy pochodzą z komentarzy „Po wykonaniu” w issues.
 
 ### #27 Ekran nie gaśnie podczas Prowadzenia
 
