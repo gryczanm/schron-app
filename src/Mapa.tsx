@@ -1,12 +1,14 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from 'react';
 import Map, {
-  AttributionControl, GeolocateControl, Layer, NavigationControl, Source,
+  AttributionControl, GeolocateControl, Layer, NavigationControl, ScaleControl, Source,
   useMap, type MapLayerMouseEvent, type MapRef,
 } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification, GeoJSONSource, StyleSpecification } from 'maplibre-gl';
 import type { FeatureCollection, Point } from 'geojson';
 import { KOLOR_DOSTEPNOSCI, type Prostokat, type Punkt } from './dane/zbior.ts';
 import { przekierujGlify, wczytajStyl } from './podklad.ts';
+import { przeciwne, zapisaneJednostki, zapiszJednostki, type Jednostki } from './skala.ts';
+import { t } from './teksty.ts';
 
 const PRZEKIERUJ_GLIFY = przekierujGlify(import.meta.env.BASE_URL);
 const SRODEK_POLSKI = { longitude: 19.4, latitude: 52.1, zoom: 5.6 };
@@ -106,6 +108,7 @@ export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centruj
       <NavigationControl position="top-right" />
       {/* Lokalizacja zostaje w przeglądarce: GeolocateControl tylko centruje mapę. */}
       <GeolocateControl position="top-right" trackUserLocation positionOptions={{ enableHighAccuracy: true }} />
+      <Skala />
       <AttributionControl position="bottom-right" compact />
       <ZglosWidok onWidok={onWidok} />
       {geojson && (
@@ -223,6 +226,43 @@ function useOgraniczRuch() {
     return () => zapytanie.removeEventListener('change', zmiana);
   }, []);
   return ogranicz;
+}
+
+// Skala mapy jak w Google Maps: linia z kreskami na końcach, pod przyciskami mapy, bo dolne rogi
+// zasłania panel punktu i przyciski Prowadzenia. Klik albo Enter przełącza metry i stopy.
+// Liczy się z przybliżenia i szerokości geograficznej, więc działa bez internetu.
+function Skala() {
+  const { current: m } = useMap();
+  const [jednostki, setJednostki] = useState<Jednostki>(() => zapisaneJednostki());
+
+  // Kontrolka MapLibre nie przyjmuje obsługi kliknięć, więc dopinamy ją do jej elementu.
+  useEffect(() => {
+    const el = m?.getContainer().querySelector<HTMLElement>('.maplibregl-ctrl-scale');
+    if (!el) return;
+    const naStopy = jednostki === 'metric';
+    el.setAttribute('role', 'button');
+    el.tabIndex = 0;
+    // Nazwą przycisku zostaje bieżąca długość („50 km”), a podpowiedź mówi, co robi klik.
+    el.title = t.skala(naStopy);
+    const przelacz = () => {
+      const nowe = przeciwne(jednostki);
+      zapiszJednostki(nowe);
+      setJednostki(nowe);
+    };
+    const klawisz = (e: KeyboardEvent) => {
+      if (e.key !== 'Enter' && e.key !== ' ') return;
+      e.preventDefault();
+      przelacz();
+    };
+    el.addEventListener('click', przelacz);
+    el.addEventListener('keydown', klawisz);
+    return () => {
+      el.removeEventListener('click', przelacz);
+      el.removeEventListener('keydown', klawisz);
+    };
+  }, [m, jednostki]);
+
+  return <ScaleControl position="top-right" unit={jednostki} maxWidth={80} />;
 }
 
 // Zgłasza prostokąt widoku od razu i po każdym zakończonym ruchu mapy. Nie czeka na load,
