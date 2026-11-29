@@ -389,6 +389,32 @@ body,
   font-weight: 700;
 }
 
+/* Latarka: przycisk w panelu „i” i biały ekran nad wszystkim, także w ciemnym motywie. */
+.przycisk-latarki {
+  display: block;
+  margin-top: 12px;
+}
+.latarka {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  background: #fff;
+}
+.latarka-zamknij {
+  position: absolute;
+  top: calc(8px + env(safe-area-inset-top));
+  right: calc(8px + env(safe-area-inset-right));
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: #94a3b8;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+}
+
 /* Przełącznik języka PL/EN/DE. */
 .wybor-jezyka {
   display: flex;

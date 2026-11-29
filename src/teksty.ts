@@ -52,6 +52,8 @@ const pl = {
     mojaLokalizacja: 'Użyj mojej lokalizacji',
     doMapy: 'Przejdź do mapy',
     stronaGlowna: 'Strona główna',
+    latarka: 'Latarka',
+    zamknijLatarke: 'Wyłącz latarkę',
   },
   stronaGlowna: {
     wstep: 'Mapa punktów schronienia w Polsce z otwartego zbioru Państwowej Straży Pożarnej. Działa też bez internetu.',
@@ -115,6 +117,8 @@ const en: Teksty = {
     mojaLokalizacja: 'Use my location',
     doMapy: 'Go to the map',
     stronaGlowna: 'Home page',
+    latarka: 'Flashlight',
+    zamknijLatarke: 'Turn off flashlight',
   },
   stronaGlowna: {
     wstep: 'Map of shelter points in Poland from the open dataset of the State Fire Service (PSP). Also works offline.',
@@ -176,6 +180,8 @@ const de: Teksty = {
     mojaLokalizacja: 'Meinen Standort verwenden',
     doMapy: 'Zur Karte',
     stronaGlowna: 'Startseite',
+    latarka: 'Taschenlampe',
+    zamknijLatarke: 'Taschenlampe ausschalten',
   },
   stronaGlowna: {
     wstep: 'Karte der Schutzpunkte in Polen aus dem offenen Datensatz der Staatlichen Feuerwehr (PSP). Funktioniert auch offline.',

@@ -7,6 +7,7 @@ import {
   DOSTEPNOSCI, KOLOR_DOSTEPNOSCI, odczytajZbior, policzWWidoku, przefiltruj, szczegolyPunktu,
   type Dostepnosc, type Prostokat, type Zbior, type ZwartyZbior,
 } from './dane/zbior.ts';
+import { PrzyciskLatarki } from './Latarka.tsx';
 import { Legenda } from './Legenda.tsx';
 import { Mapa } from './Mapa.tsx';
 import { Panel } from './Panel.tsx';
@@ -122,6 +123,8 @@ export function App() {
               {zbior.stopka[1]}
             </p>
           )}
+          {/* Gdy w punkcie schronienia nie ma światła: biały ekran zamiast latarki. */}
+          <PrzyciskLatarki />
           <a className="link-strona-glowna" href="#">
             {t.przyciski.stronaGlowna}
           </a>

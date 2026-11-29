@@ -29,3 +29,7 @@ _Avoid_: otwarty na żądanie, dostępny na żądanie
 **Prowadzenie**:
 Wskazywanie w aplikacji kierunku i odległości w linii prostej od bieżącej pozycji użytkownika do wybranego punktu schronienia. Działa bez internetu i nie wyznacza trasy po ulicach.
 _Avoid_: nawigacja, trasa (trasa po ulicach to Google Maps)
+
+**Latarka**:
+Tryb aplikacji, w którym cały ekran jest biały i świeci jak latarka, np. w punkcie schronienia bez światła. Włącza się w panelu „i”, zamyka małym × w rogu.
+_Avoid_: tryb nocny, oświetlenie
