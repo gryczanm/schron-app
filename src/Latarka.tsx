@@ -38,19 +38,21 @@ function Latarka({ zamknij }: { zamknij: () => void }) {
   }, [zamknij]);
 
   // Pełny ekran chowa paski przeglądarki, gdzie się da. Wyjście z niego (np. gestem) zamyka latarkę.
+  // Jeśli strona była już w pełnym ekranie, latarka go po sobie zostawia.
   useEffect(() => {
     const el = document.documentElement;
     if (!el.requestFullscreen) return;
-    let weszla = false;
+    const zastany = document.fullscreenElement != null;
+    let weszla = zastany;
     const zmiana = () => {
       if (document.fullscreenElement) weszla = true;
       else if (weszla) zamknij();
     };
     document.addEventListener('fullscreenchange', zmiana);
-    el.requestFullscreen().catch(() => {}); // np. iPhone: zostaje sama biała strona
+    if (!zastany) el.requestFullscreen().catch(() => {}); // np. iPhone: zostaje sama biała strona
     return () => {
       document.removeEventListener('fullscreenchange', zmiana);
-      if (document.fullscreenElement) void document.exitFullscreen().catch(() => {});
+      if (!zastany && document.fullscreenElement) void document.exitFullscreen().catch(() => {});
     };
   }, [zamknij]);
 
