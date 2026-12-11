@@ -2,10 +2,10 @@
 // Panel pokazuje albo objaśnienia spod „i”, albo wybrany punkt schronienia, nigdy oba naraz.
 // Podczas Prowadzenia ciemny pasek u góry i przyciski na dole zastępują legendę i panel.
 // Bez #mapa w adresie aplikacja pokazuje stronę główną.
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { Component, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import {
   DOSTEPNOSCI, KOLOR_DOSTEPNOSCI, odczytajZbior, policzWWidoku, przefiltruj, szczegolyPunktu,
-  type Dostepnosc, type Prostokat, type Zbior, type ZwartyZbior,
+  type Dostepnosc, type Prostokat, type Punkt, type Zbior, type ZwartyZbior,
 } from './dane/zbior.ts';
 import { PrzyciskLatarki } from './Latarka.tsx';
 import { Legenda } from './Legenda.tsx';
@@ -18,6 +18,23 @@ import { t } from './teksty.ts';
 import { udostepnijPunkt } from './udostepnianie.ts';
 
 const naMapieWAdresie = () => location.hash === '#mapa';
+
+// Dodatek to mała funkcja w osobnym pliku src/dodatki/<nazwa>.tsx, który eksportuje `dodatek`.
+// App wczytuje wszystkie takie pliki sam, więc dodatek nie zmienia żadnego innego pliku,
+// a bez dodatków aplikacja działa tak samo. Opis: src/dodatki/README.md.
+export type Dodatek = {
+  panelInfo?: ComponentType; // w panelu „i”, w rzędzie przycisków pod Latarką
+  panelPunktu?: ComponentType<{ punkt: Punkt }>; // w panelu punktu schronienia, w rzędzie przycisków za „Udostępnij”
+};
+
+// Kolejność alfabetyczna nazw plików, żeby nie zależała od kolejności dodawania dodatków.
+const DODATKI = Object.entries(
+  import.meta.glob<{ dodatek?: Dodatek }>(['./dodatki/*.tsx', '!./dodatki/*.test.tsx'], { eager: true }),
+)
+  .sort(([a], [b]) => (a < b ? -1 : 1))
+  .map(([plik, modul]) => ({ plik, ...modul.dodatek }));
+const W_PANELU_INFO = DODATKI.flatMap(({ plik, panelInfo }) => (panelInfo ? [{ plik, Tresc: panelInfo }] : []));
+const W_PANELU_PUNKTU = DODATKI.flatMap(({ plik, panelPunktu }) => (panelPunktu ? [{ plik, Tresc: panelPunktu }] : []));
 
 export function App() {
   const [naMapie, setNaMapie] = useState(naMapieWAdresie);
@@ -125,6 +142,16 @@ export function App() {
           )}
           {/* Gdy w punkcie schronienia nie ma światła: biały ekran zamiast latarki. */}
           <PrzyciskLatarki />
+          {/* Bez dodatków tego rzędu nie ma i panel wygląda jak wcześniej. */}
+          {W_PANELU_INFO.length > 0 && (
+            <div className="przyciski" style={{ margin: '12px 0 0' }}>
+              {W_PANELU_INFO.map(({ plik, Tresc }) => (
+                <Bezpiecznik key={plik} plik={plik}>
+                  <Tresc />
+                </Bezpiecznik>
+              ))}
+            </div>
+          )}
           <a className="link-strona-glowna" href="#">
             {t.przyciski.stronaGlowna}
           </a>
@@ -149,6 +176,11 @@ export function App() {
               {t.przyciski.trasaGoogle}
             </a>
             <PrzyciskUdostepnij adres={szczegoly.adres} link={szczegoly.trasa} />
+            {W_PANELU_PUNKTU.map(({ plik, Tresc }) => (
+              <Bezpiecznik key={plik} plik={plik}>
+                <Tresc punkt={wybrany} />
+              </Bezpiecznik>
+            ))}
           </div>
         </Panel>
       )}
@@ -172,4 +204,18 @@ function PrzyciskUdostepnij({ adres, link }: { adres: string; link: string }) {
       {skopiowano ? t.przyciski.skopiowano : t.przyciski.udostepnij}
     </button>
   );
+}
+
+// Każdy dodatek ma własny bezpiecznik: błąd w jednym dodatku chowa tylko jego, a mapa i panele działają dalej.
+class Bezpiecznik extends Component<{ plik: string; children: ReactNode }, { blad: boolean }> {
+  state = { blad: false };
+  static getDerivedStateFromError() {
+    return { blad: true };
+  }
+  componentDidCatch(blad: unknown) {
+    console.warn(`Dodatek ${this.props.plik} pominięty:`, blad);
+  }
+  render() {
+    return this.state.blad ? null : this.props.children;
+  }
 }
