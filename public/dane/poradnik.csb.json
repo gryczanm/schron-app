@@ -1,0 +1,17 @@
+{
+  "porady": [
+    "Ju terô sprôwdzë na kôrce nôblëższi pùnkt schronieniô i zaplanuj drogã do niegò.",
+    "Alarm to mòdulowóny (falëjący) zwãk syrenë przez 3 minutë, a òdwòłanié alarmù to nieprzerwóny zwãk przez 3 minutë.",
+    "Czej ùczëjesz alarm, włãczë radio abò telewizór i rób wedle kòmùnikatów.",
+    "W bùdinkù biéj do jizbë bez òknów, tak cobë z bùtna dzeliłë ce przënômni dwie mòcné scanë. Kòrzëstôj z trapów, nié z windë.",
+    "Bùten biéj do nôblëższégò pùnktu schronieniô, jeżlë sfórtëjesz bezpiecznie duńc (pùnktë „Na żądanié” mògą bëc zamkłé). Jeżlë nié, ùkrëj sã w pòdzemnym garażu, tunelu abò bùdinkù ò mòcnëch scanach.",
+    "Czej ùczëjesz wëbùch na òtemkłim terenie, pòłożë sã na zemi, nôlepi w dépce, i zakrëj głowã.",
+    "Nie wëchadôj za chùtkò z môla schronieniô. Zamiast zwònic, sélôj SMS-ë, cobë nie ùcążac sécë."
+  ],
+  "linki": [
+    { "nazwa": "Poradnik bezpieczeństwa (gov.pl)", "adres": "https://www.gov.pl/web/poradnikbezpieczenstwa" },
+    { "nazwa": "Instrukcja reagowania (MSWiA)", "adres": "https://www.gov.pl/web/olioc/instrukcja-reagowania" },
+    { "nazwa": "Regionalny System Ostrzegania – RSO", "adres": "https://www.gov.pl/web/kgpsp/regionalny-system-ostrzegania" },
+    { "nazwa": "Gdzie się ukryć – mapa PSP", "adres": "https://gdziesieukryc.pl" }
+  ]
+}
