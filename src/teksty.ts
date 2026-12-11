@@ -195,7 +195,9 @@ const de: Teksty = {
 };
 
 // Kaszubski w pisowni standardowej. Słowa warto sprawdzać w słowniku sloworz.org.
+// Tekst, którego tu brakuje, zostaje polski (...pl), więc nowy tekst w aplikacji nie musi od razu mieć wersji kaszubskiej.
 const csb: Teksty = {
+  ...pl,
   kod: 'csb',
   tytul: 'Pùnktë schronieniô',
   wyborJezyka: 'Jãzëk',
@@ -212,10 +214,12 @@ const csb: Teksty = {
   legenda: 'Filter Dostãpnoscë',
   gmina: (nazwa: string) => `Gmina: ${nazwa}`,
   stopka: {
+    ...pl.stopka,
     dane: (stan: string) => `Pòdôwczi: KG PSP, CC BY 4.0 · stón z ${stan}`,
     zastrzezenie: 'Pùnkt schronieniô nie je schrónã i nie gwarantëje òchronë.',
   },
   prowadzenie: {
+    ...pl.prowadzenie,
     do: (adres: string) => `do: ${adres}`,
     wLiniiProstej: 'w prosti linie',
     gps: (metry: number) => `GPS ±${metry} m`,
@@ -233,6 +237,7 @@ const csb: Teksty = {
     kierunek: (stopnie: number) => `Czerënk do célu: ${stopnie}°`,
   },
   przyciski: {
+    ...pl.przyciski,
     informacje: 'Infòrmacje',
     zamknij: 'Zamkni',
     prowadz: 'Prowadzë',
@@ -248,6 +253,7 @@ const csb: Teksty = {
     zamknijLatarke: 'Zgasë lãpkã',
   },
   stronaGlowna: {
+    ...pl.stronaGlowna,
     wstep: 'Kôrta pùnktów schronieniô w Pòlsce z òtemkłégò zbioru Państwòwi Ògniowi Strażë. Dzałô téż bez internetu.',
     zbior: 'Pùnktë schronieniô w zbiorze',
     wszystkie: 'Wszëtczé',
