@@ -3,7 +3,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import { DOSTEPNOSCI, KOLOR_DOSTEPNOSCI, policzDostepnosci, type Zbior } from './dane/zbior.ts';
 import { odczytajPoradnik, plikPoradnika, type Poradnik } from './dane/poradnik.ts';
-import { jezyk, t } from './teksty.ts';
+import { jezyk, liczba, t } from './teksty.ts';
 import { udzialy } from './udzialy.ts';
 import { WyborJezyka } from './WyborJezyka.tsx';
 
@@ -13,7 +13,7 @@ export function StronaGlowna({ zbior }: { zbior: Zbior | null }) {
   const procenty = useMemo(() => liczniki && udzialy(DOSTEPNOSCI.map((d) => liczniki[d])), [liczniki]);
   const postep = useNarastanie(zbior !== null);
   // Wartość licznika w trakcie animacji: od 0 do końcowej.
-  const pokaz = (n: number) => Math.round(n * postep).toLocaleString(t.kod);
+  const pokaz = (n: number) => liczba(Math.round(n * postep));
 
   return (
     <main className="strona-glowna">

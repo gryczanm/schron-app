@@ -415,7 +415,7 @@ body,
   cursor: pointer;
 }
 
-/* Przełącznik języka PL/EN/DE. */
+/* Przełącznik języka: przyciski z kodami języków. */
 .wybor-jezyka {
   display: flex;
   justify-content: flex-end;

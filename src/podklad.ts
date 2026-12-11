@@ -18,7 +18,9 @@ const STYL_ZAPASOWY: StyleSpecification = {
 // Liberty podpisuje państwa, regiony i miejscowości po angielsku (name_en). Etykiety z nazwą
 // dostają ją w języku aplikacji, a bez niej nazwę domyślną. Numery dróg (ref) zostają.
 // Warstwy rozpoznajemy po name_en, a nie po id, więc w tym języku są też rzeki, ulice i POI.
-const NAZWA_W_JEZYKU: ExpressionSpecification = ['coalesce', ['get', `name:${jezyk}`], ['get', 'name']];
+// Podkład nie ma nazw kaszubskich, więc po kaszubsku mapa pokazuje polskie (inaczej za granicą byłyby np. cyrylicą).
+const JEZYK_NAZW = jezyk === 'csb' ? 'pl' : jezyk;
+const NAZWA_W_JEZYKU: ExpressionSpecification = ['coalesce', ['get', `name:${JEZYK_NAZW}`], ['get', 'name']];
 
 function wJezykuAplikacji(styl: StyleSpecification): StyleSpecification {
   const layers = styl.layers.map((w) =>

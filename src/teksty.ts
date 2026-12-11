@@ -1,6 +1,6 @@
 // Wszystkie teksty UI w jednym miejscu. Kolejny język to kolejny klucz w TEKSTY o tym samym kształcie.
-// Język wybiera się przyciskami PL/EN/DE. Wybór zostaje w przeglądarce, domyślny jest polski.
-export const JEZYKI = ['pl', 'en', 'de'] as const;
+// Język wybiera się przyciskami z kodami języków. Wybór zostaje w przeglądarce, domyślny jest polski.
+export const JEZYKI = ['pl', 'en', 'de', 'csb'] as const;
 export type Jezyk = (typeof JEZYKI)[number];
 
 const pl = {
@@ -194,7 +194,71 @@ const de: Teksty = {
   },
 };
 
-const TEKSTY = { pl, en, de } satisfies Record<Jezyk, Teksty>;
+// Kaszubski w pisowni standardowej. Słowa warto sprawdzać w słowniku sloworz.org.
+const csb: Teksty = {
+  kod: 'csb',
+  tytul: 'Pùnktë schronieniô',
+  wyborJezyka: 'Jãzëk',
+  dostepnosc: {
+    0: 'Całą dobã',
+    1: 'Òkresloné gòdzënë',
+    2: 'Na żądanié',
+  },
+  opisDostepnosci: {
+    0: 'Dostãpny całą dobã (wedle PSP).',
+    1: 'Dostãpny w gòdzënach, czej òbiekt je òtemkłi. Gòdzënë nie òstałë pòdóné.',
+    2: 'Colemało zamkłi. Zarządca pòwinien gò ùdostãpnic pò ògłoszenim alarmù, jeżlë to mdze mòżlëwé – dostãp nie je gwarantowóny.',
+  },
+  legenda: 'Filter Dostãpnoscë',
+  gmina: (nazwa: string) => `Gmina: ${nazwa}`,
+  stopka: {
+    dane: (stan: string) => `Pòdôwczi: KG PSP, CC BY 4.0 · stón z ${stan}`,
+    zastrzezenie: 'Pùnkt schronieniô nie je schrónã i nie gwarantëje òchronë.',
+  },
+  prowadzenie: {
+    do: (adres: string) => `do: ${adres}`,
+    wLiniiProstej: 'w prosti linie',
+    gps: (metry: number) => `GPS ±${metry} m`,
+    recznie: 'pòłożenié wskazóné rãczno',
+    polnoc: 'N',
+    naMiejscu: 'Jes na môlu.',
+    naMiejscuOpis: 'Szëkôj òznaczeniô pùnktu schronieniô.',
+    ustalanie: 'Szëkóm pòłożeniô…',
+    ustalanieOpis: 'Bez internetu mòże to warac do minutë. Mòżesz téż wskazac swòje pòłożenié na kôrce.',
+    odmowa: 'Ni ma zgòdë na lokalizacjã',
+    odmowaOpis: 'Włãczë lokalizacjã dlô ti starnë w nastôwach przezérnika abò wskażë swòje pòłożenié na kôrce.',
+    niedostepna: 'Ni mògã nalezc pòłożeniô',
+    niedostepnaOpis: 'Sprôwdzë, czë lokalizacjô w telefónie je włãczonô, abò wskażë swòje pòłożenié na kôrce.',
+    wskazywanie: 'Dotkni kôrtë w môlu, w jaczim jes.',
+    kierunek: (stopnie: number) => `Czerënk do célu: ${stopnie}°`,
+  },
+  przyciski: {
+    informacje: 'Infòrmacje',
+    zamknij: 'Zamkni',
+    prowadz: 'Prowadzë',
+    trasaGoogle: 'Droga w Google Maps',
+    udostepnij: 'Ùprzistãpni',
+    skopiowano: 'Skòpiowóné',
+    zakoncz: 'Zakùńczë Prowadzenié',
+    wskaz: 'Wskażë mòje pòłożenié',
+    mojaLokalizacja: 'Ùżij mòji lokalizacji',
+    doMapy: 'Biéj do kôrtë',
+    stronaGlowna: 'Przédnô starna',
+    latarka: 'Lãpka',
+    zamknijLatarke: 'Zgasë lãpkã',
+  },
+  stronaGlowna: {
+    wstep: 'Kôrta pùnktów schronieniô w Pòlsce z òtemkłégò zbioru Państwòwi Ògniowi Strażë. Dzałô téż bez internetu.',
+    zbior: 'Pùnktë schronieniô w zbiorze',
+    wszystkie: 'Wszëtczé',
+    wczytywanie: 'Ladowanié pòdôwków…',
+    alarm: 'Co robic w razie alarmù',
+    wiecej: 'Wicy w òficjalnëch materiałach (pò pòlskù):',
+    bezAlarmow: 'Aplikacjô nie ògłôszô alarmów. Ògłôszają je òrganë òchronë lëdztwa, m.jin. syrenama, w RSO i przez Alert RCB.',
+  },
+};
+
+const TEKSTY = { pl, en, de, csb } satisfies Record<Jezyk, Teksty>;
 
 const KLUCZ = 'jezyk';
 
@@ -210,6 +274,9 @@ function zapisanyJezyk(): Jezyk {
 
 export const jezyk: Jezyk = zapisanyJezyk();
 export const t: Teksty = TEKSTY[jezyk];
+
+// Liczba w zapisie języka aplikacji. Przeglądarki nie znają zapisu kaszubskiego, a jest taki sam jak polski.
+export const liczba = (n: number) => n.toLocaleString([t.kod, 'pl']);
 
 // Teksty są czytane przy starcie, także poza komponentami, więc zmiana języka przeładowuje stronę.
 export function zmienJezyk(nowy: Jezyk) {

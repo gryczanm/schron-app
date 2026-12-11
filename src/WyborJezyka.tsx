@@ -1,4 +1,4 @@
-// Przełącznik PL/EN/DE na stronie głównej i w panelu „i”.
+// Przełącznik języka na stronie głównej i w panelu „i”: przycisk z kodem każdego języka z JEZYKI.
 import { JEZYKI, jezyk, t, zmienJezyk } from './teksty.ts';
 
 export function WyborJezyka() {

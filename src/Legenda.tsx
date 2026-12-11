@@ -1,6 +1,6 @@
 // Legenda Dostępności jako filtr: przycisk ukrywa albo pokazuje punkty, liczba to punkty schronienia w widoku mapy.
 import { DOSTEPNOSCI, KOLOR_DOSTEPNOSCI, type Dostepnosc } from './dane/zbior.ts';
-import { t } from './teksty.ts';
+import { liczba, t } from './teksty.ts';
 
 type Wlasciwosci = {
   wlaczone: ReadonlySet<Dostepnosc>;
@@ -18,7 +18,7 @@ export function Legenda({ wlaczone, przelacz, wWidoku }: Wlasciwosci) {
           <button key={d} className="legenda-pozycja" aria-pressed={wlaczona} onClick={() => przelacz(d)}>
             <span className="legenda-liczba">
               <span className="kropka" style={{ background: wlaczona ? kolor : 'transparent', border: `2px solid ${kolor}` }} />
-              {wWidoku ? wWidoku[d].toLocaleString(t.kod) : '–'}
+              {wWidoku ? liczba(wWidoku[d]) : '–'}
             </span>
             <span className="legenda-nazwa">{t.dostepnosc[d]}</span>
           </button>
