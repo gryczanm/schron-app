@@ -1,0 +1,17 @@
+{
+  "porady": [
+    "Już terŏz wejzdrzij na mapie, kaj je nojbliższy pōnkt schrōniynio, i umyśl sie droga do niego.",
+    "Alarm to je modulowany (falujōncy) klang syryny bez 3 minuty, a ôdwołanie alarmu to je ciōngły klang bez 3 minuty.",
+    "Jak usłyszysz alarm, załōncz radio abo telewizor i rōb tak, jak padajōm we kōmunikatach.",
+    "We budynku idź do izby bez ôknōw, coby ôd placu wōnkowego dzieliły cie aby dwie mocne ściany. Łaź po słodach, niy jedź windōm.",
+    "Na dworze idź do nojbliższego pōnktu schrōniynio, jak zdōnżysz tam bezpiecznie dojś (pōnkty „Na żōndanie” mogōm być zawarte). Jak niy, skryj sie w podziymnym garażu, tunelu abo budynku z mocnymi ścianami.",
+    "Jak usłyszysz wybuch na ôtwartym placu, legnij na ziymi, nojlepij we dołku, i zakryj gowa.",
+    "Niy wyłaź za gibko z placu schrōniynio. Miast dzwōnić, posyłej SMS-y, coby niy zapchać neca."
+  ],
+  "linki": [
+    { "nazwa": "Poradnik bezpieczeństwa (gov.pl)", "adres": "https://www.gov.pl/web/poradnikbezpieczenstwa" },
+    { "nazwa": "Instrukcja reagowania (MSWiA)", "adres": "https://www.gov.pl/web/olioc/instrukcja-reagowania" },
+    { "nazwa": "Regionalny System Ostrzegania – RSO", "adres": "https://www.gov.pl/web/kgpsp/regionalny-system-ostrzegania" },
+    { "nazwa": "Gdzie się ukryć – mapa PSP", "adres": "https://gdziesieukryc.pl" }
+  ]
+}

@@ -1,6 +1,6 @@
 // Wszystkie teksty UI w jednym miejscu. Kolejny język to kolejny klucz w TEKSTY o tym samym kształcie.
 // Język wybiera się przyciskami z kodami języków. Wybór zostaje w przeglądarce, domyślny jest polski.
-export const JEZYKI = ['pl', 'en', 'de', 'csb'] as const;
+export const JEZYKI = ['pl', 'en', 'de', 'csb', 'szl'] as const;
 export type Jezyk = (typeof JEZYKI)[number];
 
 const pl = {
@@ -364,7 +364,74 @@ const csb: Teksty = {
   },
 };
 
-const TEKSTY = { pl, en, de, csb } satisfies Record<Jezyk, Teksty>;
+// Śląski (ślōnsko godka) w zapisie Ślabikorza, jak w ślōnskij Wikipedyji. Tekst bez wersji ślōnskij zostaje polski.
+const szl: Teksty = {
+  ...pl,
+  kod: 'szl',
+  tytul: 'Pōnkty schrōniynio',
+  wyborJezyka: 'Godka',
+  dostepnosc: {
+    0: 'Cołodobowo',
+    1: 'Ôkryślōne godziny',
+    2: 'Na żōndanie',
+  },
+  opisDostepnosci: {
+    0: 'Ôtwarty bez cołko doba (podle PSP).',
+    1: 'Ôtwarty we godzinach roboty ôbiektu. Godzin niy podali.',
+    2: 'Zwykle zawarty. Zarzōndca winiyn go ôtworzić po ôgłoszyniu alarmu, jak bydzie szło – dostymp niy ma gwarantowany.',
+  },
+  legenda: 'Filter Dostympności',
+  gmina: (nazwa: string) => `Gmina: ${nazwa}`,
+  stopka: {
+    ...pl.stopka,
+    dane: (stan: string) => `Dane: KG PSP, CC BY 4.0 · stan z ${stan}`,
+    zastrzezenie: 'Pōnkt schrōniynio to niy ma schrōn i niy dowo gwarancyje ôchrōny.',
+  },
+  prowadzenie: {
+    ...pl.prowadzenie,
+    do: (adres: string) => `do: ${adres}`,
+    wLiniiProstej: 'w prostyj linii',
+    recznie: 'plac pokozany rynczniy',
+    naMiejscu: 'Żeś je na placu.',
+    naMiejscuOpis: 'Ôbejrzij sie za ôznaczyniym pōnktu schrōniynio.',
+    ustalanie: 'Szukōm, kaj żeś je…',
+    ustalanieOpis: 'Bez internetu to może trwać aże minuta. Możesz tyż pokozać swōj plac na mapie.',
+    odmowa: 'Niy ma zgody na lokalizacyjo',
+    odmowaOpis: 'Załōncz lokalizacyjo do tyj zajty w sztelōngach przeglōndarki abo pokoż swōj plac na mapie.',
+    niedostepna: 'Niy idzie znojś, kaj żeś je',
+    niedostepnaOpis: 'Wejzdrzij, eli lokalizacyjo we telefōnie je załōnczōno, abo pokoż swōj plac na mapie.',
+    wskazywanie: 'Tyknij mapy tam, kaj żeś je.',
+    kierunek: (stopnie: number) => `Kerunek do cylu: ${stopnie}°`,
+  },
+  przyciski: {
+    ...pl.przyciski,
+    informacje: 'Informacyje',
+    zamknij: 'Zawrzij',
+    prowadz: 'Prowadź',
+    trasaGoogle: 'Droga w Google Maps',
+    udostepnij: 'Udostympnij',
+    skopiowano: 'Skopiowane',
+    zakoncz: 'Skōńcz Prowadzynie',
+    wskaz: 'Pokoż, kaj żech je',
+    mojaLokalizacja: 'Użyj moja lokalizacyjo',
+    doMapy: 'Idź do mapy',
+    stronaGlowna: 'Przodnio zajta',
+    latarka: 'Taszlampa',
+    zamknijLatarke: 'Zgaś taszlampa',
+  },
+  stronaGlowna: {
+    ...pl.stronaGlowna,
+    wstep: 'Mapa pōnktōw schrōniynio w Polsce z ôtwartego zbioru Państwowyj Strażi Ôgniowyj. Działo tyż bez internetu.',
+    zbior: 'Pōnkty schrōniynio we zbiorze',
+    wszystkie: 'Wszyjske',
+    wczytywanie: 'Wczytuja dane…',
+    alarm: 'Co robić, kej je alarm',
+    wiecej: 'Wiyncyj w ôficjalnych materyjałach (po polsku):',
+    bezAlarmow: 'Aplikacyjo niy ôgłaszo alarmōw. Ôgłaszajōm je ôrgany ôchrōny ludności, m.in. syrynami, w RSO i bez Alert RCB.',
+  },
+};
+
+const TEKSTY = { pl, en, de, csb, szl } satisfies Record<Jezyk, Teksty>;
 
 const KLUCZ = 'jezyk';
 
