@@ -677,6 +677,37 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/72"
 </td>
 </tr>
 
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/73">#73</a> <b>Zasięgi: edukacyjna warstwa zasięgów broni z Białorusi i Obwodu Królewieckiego</b>
+<ul>
+<li>ADR-0003: pierwsze dane spoza PSP, warstwa wyłączona domyślnie, bez symulacji ataku</li>
+<li><code>npm run granice</code>: granice z Natural Earth 1:50m i linie zasięgów liczone w skrypcie (<code>src/dane/zasiegi.json</code>, 60 KB, osobny plik wczytywany dopiero po otwarciu panelu)</li>
+<li><code>src/dane/zasiegi.ts</code>: odległość od granicy, pole odległości na siatce, izolinie (marching squares), liczniki punktów w zasięgu (11 testów)</li>
+<li>panel „Zasięgi broni” z zastrzeżeniem, przełącznikami i źródłami, linie z podpisami na mapie, teksty PL/EN/DE</li>
+</ul>
+</td>
+<td>Mateusz Gryczan</td>
+<td>
+Zadanie na GitHubie, gałąź <code>feat/73-zasiegi</code>
+</td>
+<td>
+<b>13.12.2026, 09:18</b> – założenie zadania<br>
+<b>13.12.2026, 09:37</b> – funkcja gotowa i sprawdzona na gałęzi
+</td>
+<td>
+gałąź <code>feat/73-zasiegi</code>, PR do <code>main</code> w przygotowaniu
+</td>
+<td>
+<a href="adr/0003-edukacyjne-zasiegi-spoza-psp.md">ADR-0003</a><br>
+<a href="../GLOSSARY.md">Glosariusz: Zasięg</a><br>
+<a href="screeny/sprint-29-11-13-12/zasiegi-przed.jpg">Screen „przed”</a><br>
+<a href="screeny/sprint-29-11-13-12/zasiegi-panel-po.jpg">Screen „po”: panel</a><br>
+<a href="screeny/sprint-29-11-13-12/zasiegi-mapa-po.jpg">Screen „po”: mapa</a><br>
+<a href="screeny/sprint-29-11-13-12/zasiegi-komputer-ciemny-po.jpg">Screen „po”: komputer, ciemny motyw</a>
+</td>
+</tr>
+
 </tbody>
 </table>
 
@@ -686,13 +717,14 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/72"
 |---|---|---|
 | Zamknięte | 12 | #10, #51, #52, #53, #62, #63, #64, #65, #66, #67, #68, #71 |
 | Epik | zamknięty | #61, 13.12.2026 |
+| W toku | 1 | #73 (gotowe na gałęzi, czeka na PR) |
 
 | Wykonawca | Zadania | Commity na <code>main</code> |
 |---|---|---|
 | marcelplona | #62, #68 | a8b9951, 9f96170 |
 | Damian Przedlacki | #53, #67 | a312cfb, a426499 (PR #54) |
 | Filip Moczydłowski | #65 | 9a26a6f |
-| Mateusz Gryczan | #66, #71 | 95cadaa, 68f8408 (PR #72, merge 1f7c612) |
+| Mateusz Gryczan | #66, #71, #73 | 95cadaa, 68f8408 (PR #72, merge 1f7c612), #73: gałąź <code>feat/73-zasiegi</code> |
 | Norbert Niemyjski | #64 | 697a123 |
 | Katarzyna Milewska | #63 | 6f011a8 |
 
@@ -710,4 +742,16 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/72"
 <td><img src="screeny/sprint-29-11-13-12/obszary-filtr-po.jpg" width="190"></td>
 <td><img src="screeny/sprint-29-11-13-12/obszary-szukaj-po.jpg" width="190"></td>
 </tr>
+</table>
+- **#73 (Mateusz Gryczan):** warstwa edukacyjna „Zasięgi broni”, zrobiona 13.12.2026 po #71. Przycisk obok lupy otwiera panel z zastrzeżeniem „materiał edukacyjny, nie prognoza ataku”. Są w nim 4 systemy z otwartych źródeł: artyleria lufowa ok. 30 km, Tornado-S ok. 120 km, Polonez-M ok. 300 km (tylko Białoruś), Iskander-M ok. 500 km. Każdy ma link do źródła i liczbę punktów schronienia w zasięgu. W zasięgu Iskandera jest 88 013 z 88 218 punktów. Linie liczone są od granicy, czyli najbliższego możliwego miejsca startu. Pierścienie artylerii wokół Obwodu Królewieckiego i Białorusi są osobne, co widać w przesmyku suwalskim. Decyzję o pierwszych danych spoza PSP opisuje ADR-0003. Przechodzi 101 testów i <code>npm run build</code>. Sprawdzone ręcznie na telefonie 390×844 i na komputerze w ciemnym motywie.
+
+<table>
+<tr><th>Przed</th><th>Po: panel</th><th>Po: mapa</th></tr>
+<tr>
+<td><img src="screeny/sprint-29-11-13-12/zasiegi-przed.jpg" width="190"></td>
+<td><img src="screeny/sprint-29-11-13-12/zasiegi-panel-po.jpg" width="190"></td>
+<td><img src="screeny/sprint-29-11-13-12/zasiegi-mapa-po.jpg" width="190"></td>
+</tr>
+<tr><th colspan="3">Po: komputer, ciemny motyw</th></tr>
+<tr><td colspan="3"><img src="screeny/sprint-29-11-13-12/zasiegi-komputer-ciemny-po.jpg" width="600"></td></tr>
 </table>

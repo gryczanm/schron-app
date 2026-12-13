@@ -78,6 +78,7 @@ body,
 /* Rząd pod legendą: „i”, lupa Obszarów i etykieta wybranego obszaru (#71). */
 .gora-rzad {
   display: flex;
+  flex-wrap: wrap;
   align-items: center;
   gap: 8px;
   margin-top: 8px;
@@ -123,6 +124,52 @@ body,
   width: 34px;
   height: 36px;
   font-size: 18px !important;
+}
+
+/* Etykieta włączonej warstwy Zasięgi: ciemna, żeby nie mylić jej z filtrem obszaru. */
+.filtr-zasiegow {
+  background: #334155;
+}
+
+/* Panel „Zasięgi broni” (#73): zastrzeżenie na górze, potem przełączniki systemów. */
+.zastrzezenie {
+  margin: 0 0 12px;
+  padding: 10px 12px;
+  border-left: 4px solid #d97706;
+  border-radius: 6px;
+  background: #fffbeb;
+  color: #78350f;
+}
+.zasiegi {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.zasieg {
+  display: grid;
+  grid-template-columns: auto 22px 1fr;
+  align-items: start;
+  gap: 4px 10px;
+  padding: 10px 0;
+  border-bottom: 1px solid #e2e8f0;
+  cursor: pointer;
+}
+.zasieg input {
+  width: 18px;
+  height: 18px;
+  margin: 1px 0 0;
+}
+.zasieg-linia {
+  height: 4px;
+  margin-top: 8px;
+  border-radius: 9px;
+}
+.zasieg small {
+  display: block;
+  color: #475569;
+}
+.zasieg a {
+  color: #1d4ed8;
 }
 
 /* Panel „Obszary”: wyszukiwarka, ścieżka Polska › województwo › powiat i lista z liczbami. */

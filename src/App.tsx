@@ -4,6 +4,7 @@
 // Bez #mapa w adresie aplikacja pokazuje stronę główną.
 import { Component, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { nalezy, zbudujObszary, type Obszar } from './dane/obszary.ts';
+import { policzWZasiegu, SYSTEMY, type Granice, type IdSystemu, type LiniaZasiegu, type WZasiegu } from './dane/zasiegi.ts';
 import {
   DOSTEPNOSCI, KOLOR_DOSTEPNOSCI, odczytajZbior, policzWWidoku, przefiltruj, szczegolyPunktu,
   type Dostepnosc, type Prostokat, type Punkt, type Zbior, type ZwartyZbior,
@@ -12,6 +13,7 @@ import { PrzyciskLatarki } from './Latarka.tsx';
 import { Legenda } from './Legenda.tsx';
 import { Mapa } from './Mapa.tsx';
 import { Obszary } from './Obszary.tsx';
+import { Zasiegi } from './Zasiegi.tsx';
 import { Panel } from './Panel.tsx';
 import { DolProwadzenia, PasekProwadzenia, ProwadzenieNaMapie, useProwadzenie } from './Prowadzenie.tsx';
 import { StronaGlowna } from './StronaGlowna.tsx';
@@ -20,6 +22,8 @@ import { t } from './teksty.ts';
 import { udostepnijPunkt } from './udostepnianie.ts';
 
 const naMapieWAdresie = () => location.hash === '#mapa';
+
+type DaneZasiegow = Granice & { linie: LiniaZasiegu[] };
 
 // Dodatek to mała funkcja w osobnym pliku src/dodatki/<nazwa>.tsx, który eksportuje `dodatek`.
 // App wczytuje wszystkie takie pliki sam, więc dodatek nie zmienia żadnego innego pliku,
@@ -50,28 +54,62 @@ export function App() {
   const [obszary, setObszary] = useState<Obszar[] | null>(null);
   const [obszar, setObszar] = useState<Obszar | null>(null);
   const [pokaz, setPokaz] = useState<Prostokat | null>(null);
+  // Warstwa edukacyjna Zasięgi (#73, ADR-0003): wyłączona domyślnie, dane wczytywane dopiero przy pierwszym otwarciu.
+  const [zasiegiOtwarte, setZasiegiOtwarte] = useState(false);
+  const [zasiegiWlaczone, setZasiegiWlaczone] = useState<ReadonlySet<IdSystemu>>(() => new Set());
+  const [daneZasiegow, setDaneZasiegow] = useState<DaneZasiegow | null>(null);
+  const [wZasiegu, setWZasiegu] = useState<WZasiegu | null>(null);
   const panel = useRef<HTMLElement>(null);
   const wybrany = (zbior && wybranyIndeks != null && zbior.punkty[wybranyIndeks]) || null;
   const prowadzenie = useProwadzenie(wybrany);
   const prowadzi = prowadzenie.aktywne && wybrany != null;
 
-  const zamknij = () => {
+  // Panele wykluczają się: naraz widać najwyżej jeden z „i”, Obszarów, Zasięgów i punktu schronienia.
+  const zamknijPanele = () => {
     setInfo(false);
     setObszaryOtwarte(false);
+    setZasiegiOtwarte(false);
     setWybranyIndeks(null);
   };
+  const zamknij = zamknijPanele;
   const wybierz = (i: number) => {
-    setInfo(false);
-    setObszaryOtwarte(false);
+    zamknijPanele();
     setWybranyIndeks(i);
   };
   const otworzObszary = () => {
     if (!zbior) return;
     if (!obszary) setObszary(zbudujObszary(zbior.punkty));
-    setInfo(false);
-    setWybranyIndeks(null);
+    zamknijPanele();
     setObszaryOtwarte(true);
   };
+  // Pierwsze otwarcie włącza wszystkie zasięgi. Dane (ok. 60 KB) to osobny plik, wczytywany dopiero teraz.
+  const otworzZasiegi = () => {
+    zamknijPanele();
+    setZasiegiOtwarte(true);
+    if (zasiegiWlaczone.size === 0) setZasiegiWlaczone(new Set(SYSTEMY.map((s) => s.id)));
+    if (!daneZasiegow) void import('./dane/zasiegi.json').then((m) => setDaneZasiegow(m.default as unknown as DaneZasiegow));
+  };
+  const przelaczZasieg = (id: IdSystemu) => {
+    const nowe = new Set(zasiegiWlaczone);
+    if (nowe.has(id)) nowe.delete(id);
+    else nowe.add(id);
+    setZasiegiWlaczone(nowe);
+  };
+
+  // Liczniki w zasięgu raz na sesję, chwilę po otwarciu panelu, żeby panel pokazał się od razu.
+  useEffect(() => {
+    if (!zbior || !daneZasiegow || wZasiegu) return;
+    const czas = setTimeout(() => setWZasiegu(policzWZasiegu(zbior.punkty, daneZasiegow)), 50);
+    return () => clearTimeout(czas);
+  }, [zbior, daneZasiegow, wZasiegu]);
+
+  const liniaZasiegow = useMemo(() => {
+    if (!daneZasiegow || zasiegiWlaczone.size === 0) return null;
+    const features = daneZasiegow.linie
+      .filter((l) => zasiegiWlaczone.has(l.properties.id))
+      .map((l) => ({ ...l, properties: { ...l.properties, etykieta: `${t.zasiegi.naMapie[l.properties.id]} ~${l.properties.km} km` } }));
+    return { type: 'FeatureCollection' as const, features };
+  }, [daneZasiegow, zasiegiWlaczone]);
   // Wybór obszaru przybliża mapę i filtruje punkty. Na telefonie panel się zamyka, żeby odsłonić mapę.
   const wybierzObszar = (o: Obszar | null) => {
     setObszar(o);
@@ -140,6 +178,7 @@ export function App() {
         centrujWybrany={!prowadzi}
         onWidok={setWidok}
         pokaz={pokaz}
+        zasiegi={liniaZasiegow}
         panel={panel}
       >
         {prowadzi && <ProwadzenieNaMapie cel={wybrany} p={prowadzenie} />}
@@ -157,7 +196,7 @@ export function App() {
             className={`przycisk-info${info ? ' aktywny' : ''}`}
             aria-label={t.przyciski.informacje}
             aria-expanded={info}
-            onClick={() => (info ? setInfo(false) : (setWybranyIndeks(null), setObszaryOtwarte(false), setInfo(true)))}
+            onClick={() => (info ? setInfo(false) : (zamknijPanele(), setInfo(true)))}
           >
             i
           </button>
@@ -174,6 +213,20 @@ export function App() {
               <path d="M15.5 15.5 21 21" />
             </svg>
           </button>
+          <button
+            className={`przycisk-info${zasiegiOtwarte ? ' aktywny' : ''}`}
+            aria-label={t.przyciski.zasiegi}
+            title={t.przyciski.zasiegi}
+            aria-expanded={zasiegiOtwarte}
+            disabled={!zbior}
+            onClick={() => (zasiegiOtwarte ? setZasiegiOtwarte(false) : otworzZasiegi())}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="2">
+              <circle cx="12" cy="12" r="9.5" strokeDasharray="3 2.5" />
+              <circle cx="12" cy="12" r="5.5" />
+              <circle cx="12" cy="12" r="1.8" fill="currentColor" stroke="none" />
+            </svg>
+          </button>
           {obszar && (
             <span className="filtr-obszaru">
               <button className="filtr-obszaru-nazwa" onClick={() => setPokaz({ ...obszar.prostokat })}>
@@ -184,8 +237,28 @@ export function App() {
               </button>
             </span>
           )}
+          {zasiegiWlaczone.size > 0 && !zasiegiOtwarte && (
+            <span className="filtr-obszaru filtr-zasiegow">
+              <button className="filtr-obszaru-nazwa" onClick={otworzZasiegi}>
+                {t.zasiegi.tytul}
+              </button>
+              <button className="filtr-obszaru-wylacz" aria-label={t.zasiegi.wylacz} onClick={() => setZasiegiWlaczone(new Set())}>
+                ×
+              </button>
+            </span>
+          )}
         </div>
       </div>
+      {zasiegiOtwarte && (
+        <Panel zamknij={zamknij} elRef={panel}>
+          <Zasiegi
+            wlaczone={zasiegiWlaczone}
+            przelacz={przelaczZasieg}
+            wylacz={() => setZasiegiWlaczone(new Set())}
+            wZasiegu={wZasiegu}
+          />
+        </Panel>
+      )}
       {obszaryOtwarte && obszary && (
         <Panel zamknij={zamknij} elRef={panel}>
           <Obszary obszary={obszary} wybrany={obszar} onWybierz={wybierzObszar} />

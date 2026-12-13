@@ -75,6 +75,21 @@
     border-color: #e2e8f0;
   }
 
+  /* Panel „Zasięgi broni” (#73) */
+  .zastrzezenie {
+    background: #422006;
+    color: #fde68a;
+  }
+  .zasieg {
+    border-bottom-color: #334155;
+  }
+  .zasieg small {
+    color: #94a3b8;
+  }
+  .zasieg a {
+    color: #93c5fd;
+  }
+
   /* Panel „Obszary” (#71) */
   .szukaj {
     border-color: #475569;

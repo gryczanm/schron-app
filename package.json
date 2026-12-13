@@ -11,7 +11,8 @@
     "preview": "vite preview",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",
-    "dane": "node scripts/pobierz-dane.ts"
+    "dane": "node scripts/pobierz-dane.ts",
+    "granice": "node scripts/pobierz-granice.ts"
   },
   "dependencies": {
     "maplibre-gl": "^4.7.1",
