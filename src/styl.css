@@ -75,6 +75,139 @@ body,
 .przycisk-info.aktywny {
   border: 2px solid #0f172a;
 }
+/* Rząd pod legendą: „i”, lupa Obszarów i etykieta wybranego obszaru (#71). */
+.gora-rzad {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-top: 8px;
+}
+.gora-rzad .przycisk-info {
+  margin-top: 0;
+  flex: none;
+  display: grid;
+  place-items: center;
+  color: inherit;
+}
+.przycisk-info:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+.filtr-obszaru {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  height: 36px;
+  border-radius: 99px;
+  background: #1d4ed8;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.18);
+}
+.filtr-obszaru button {
+  border: 0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+.filtr-obszaru-nazwa {
+  min-width: 0;
+  padding: 0 4px 0 14px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+.filtr-obszaru-wylacz {
+  flex: none;
+  width: 34px;
+  height: 36px;
+  font-size: 18px !important;
+}
+
+/* Panel „Obszary”: wyszukiwarka, ścieżka Polska › województwo › powiat i lista z liczbami. */
+.szukaj {
+  box-sizing: border-box;
+  width: 100%;
+  margin: 0 0 10px;
+  padding: 10px 14px;
+  border: 2px solid #cbd5e1;
+  border-radius: 99px;
+  background: inherit;
+  color: inherit;
+  font: inherit;
+  font-size: 16px; /* od 16 px iOS nie przybliża strony przy pisaniu */
+}
+.szukaj:focus {
+  outline: none;
+  border-color: #1d4ed8;
+}
+.cala-polska {
+  margin: 0 0 10px;
+}
+.sciezka {
+  margin: 0 0 6px;
+  font-size: 13px;
+  color: #475569;
+}
+.sciezka button {
+  padding: 2px 0;
+  border: 0;
+  background: none;
+  color: #1d4ed8;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+.sciezka button[aria-current] {
+  color: inherit;
+  cursor: default;
+}
+.obszary {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.obszar {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 2px 12px;
+  width: 100%;
+  padding: 10px 4px;
+  border: 0;
+  border-bottom: 1px solid #e2e8f0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.obszar:hover {
+  background: #f8fafc;
+}
+.obszar[aria-current] {
+  background: #eff6ff;
+  box-shadow: inset 3px 0 #1d4ed8;
+}
+.obszar-nazwa {
+  font-weight: 600;
+}
+.obszar-nazwa small {
+  display: block;
+  font-weight: 400;
+  color: #64748b;
+}
+.obszar-liczba {
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+.obszar-pasek {
+  grid-column: 1 / -1;
+  display: flex;
+  height: 4px;
+  border-radius: 9px;
+  overflow: hidden;
+}
 
 /* Skala mapy jak w Google Maps: bez tła, napis nad cienką linią z krótkimi kreskami na końcach,
    z jasną obwódką, żeby była czytelna na każdym podkładzie. Klik przełącza metry i stopy. */
@@ -112,13 +245,15 @@ body,
   bottom: 0;
   left: 0;
   width: 400px;
-  padding: 112px 20px 20px;
+  /* Pas pod legendą to obramowanie, nie padding: przewijana treść znika pod nim, zamiast przewijać się pod legendą. */
+  border-top: 112px solid #fff;
+  padding: 0 20px 20px;
   overflow: auto;
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.18);
 }
 .panel-boczny .zamknij {
   position: absolute;
-  top: 112px;
+  top: 0;
   right: 12px;
 }
 .panel-dolny {

@@ -43,6 +43,7 @@ const pl = {
   },
   przyciski: {
     informacje: 'Informacje',
+    obszary: 'Obszary: województwa, powiaty, gminy',
     zamknij: 'Zamknij',
     prowadz: 'Prowadź',
     trasaGoogle: 'Trasa w Google Maps',
@@ -55,6 +56,16 @@ const pl = {
     stronaGlowna: 'Strona główna',
     latarka: 'Latarka',
     zamknijLatarke: 'Wyłącz latarkę',
+  },
+  obszary: {
+    tytul: 'Obszary',
+    szukaj: 'Szukaj gminy, powiatu lub województwa',
+    polska: 'Polska',
+    brakWynikow: 'Nic nie znaleziono. Wpisz nazwę gminy, powiatu albo województwa.',
+    rodzaj: { wojewodztwo: 'województwo', powiat: 'powiat', gmina: 'gmina' },
+    calaPolska: 'Pokaż całą Polskę',
+    wylacz: (nazwa: string) => `Wyłącz filtr obszaru: ${nazwa}`,
+    powiatWoj: (powiat: string, woj: string) => `Powiat: ${powiat} · woj. ${woj}`,
   },
   stronaGlowna: {
     wstep: 'Mapa punktów schronienia w Polsce z otwartego zbioru Państwowej Straży Pożarnej. Działa też bez internetu.',
@@ -109,6 +120,7 @@ const en: Teksty = {
   },
   przyciski: {
     informacje: 'Information',
+    obszary: 'Areas: voivodeships, counties, municipalities',
     zamknij: 'Close',
     prowadz: 'Guide me',
     trasaGoogle: 'Route in Google Maps',
@@ -121,6 +133,16 @@ const en: Teksty = {
     stronaGlowna: 'Home page',
     latarka: 'Flashlight',
     zamknijLatarke: 'Turn off flashlight',
+  },
+  obszary: {
+    tytul: 'Areas',
+    szukaj: 'Search municipality, county or voivodeship',
+    polska: 'Poland',
+    brakWynikow: 'Nothing found. Type the name of a municipality, county or voivodeship.',
+    rodzaj: { wojewodztwo: 'voivodeship', powiat: 'county', gmina: 'municipality' },
+    calaPolska: 'Show all of Poland',
+    wylacz: (nazwa: string) => `Remove area filter: ${nazwa}`,
+    powiatWoj: (powiat: string, woj: string) => `County: ${powiat} · ${woj} voivodeship`,
   },
   stronaGlowna: {
     wstep: 'Map of shelter points in Poland from the open dataset of the State Fire Service (PSP). Also works offline.',
@@ -173,6 +195,7 @@ const de: Teksty = {
   },
   przyciski: {
     informacje: 'Informationen',
+    obszary: 'Gebiete: Woiwodschaften, Kreise, Gemeinden',
     zamknij: 'Schließen',
     prowadz: 'Navigieren',
     trasaGoogle: 'Route in Google Maps',
@@ -185,6 +208,16 @@ const de: Teksty = {
     stronaGlowna: 'Startseite',
     latarka: 'Taschenlampe',
     zamknijLatarke: 'Taschenlampe ausschalten',
+  },
+  obszary: {
+    tytul: 'Gebiete',
+    szukaj: 'Gemeinde, Kreis oder Woiwodschaft suchen',
+    polska: 'Polen',
+    brakWynikow: 'Nichts gefunden. Geben Sie den Namen einer Gemeinde, eines Kreises oder einer Woiwodschaft ein.',
+    rodzaj: { wojewodztwo: 'Woiwodschaft', powiat: 'Kreis', gmina: 'Gemeinde' },
+    calaPolska: 'Ganz Polen zeigen',
+    wylacz: (nazwa: string) => `Gebietsfilter entfernen: ${nazwa}`,
+    powiatWoj: (powiat: string, woj: string) => `Kreis: ${powiat} · Woiwodschaft ${woj}`,
   },
   stronaGlowna: {
     wstep: 'Karte der Schutzpunkte in Polen aus dem offenen Datensatz der Staatlichen Feuerwehr (PSP). Funktioniert auch offline.',

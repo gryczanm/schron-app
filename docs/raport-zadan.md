@@ -647,6 +647,35 @@ brak
 </td>
 </tr>
 
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/71">#71</a> <b>Obszary: województwa, powiaty i gminy na mapie z wyszukiwarką offline</b>
+<ul>
+<li>dane: województwo i powiat w <code>punkty.json</code> (słownik + indeksy), odświeżone dane PSP ze stanem z 10.11.2026</li>
+<li><code>src/dane/obszary.ts</code>: liczniki, prostokąt z percentyli 2–98%, wyszukiwanie bez polskich znaków (12 testów)</li>
+<li>panel „Obszary” pod lupą, filtr obszaru na mapie z etykietą i ×, teksty PL/EN/DE</li>
+</ul>
+</td>
+<td>Mateusz Gryczan</td>
+<td>
+Zadanie na GitHubie, gałąź <code>feat/71-obszary</code>
+</td>
+<td>
+<b>13.12.2026, 09:00</b> – założenie zadania<br>
+<b>13.12.2026, 09:07</b> – funkcja gotowa i sprawdzona na gałęzi
+</td>
+<td>
+gałąź <code>feat/71-obszary</code>, PR do <code>main</code> w przygotowaniu
+</td>
+<td>
+<a href="../GLOSSARY.md">Glosariusz: Obszar</a><br>
+<a href="screeny/sprint-29-11-13-12/obszary-przed.jpg">Screen „przed”</a><br>
+<a href="screeny/sprint-29-11-13-12/obszary-lista-po.jpg">Screen „po”: lista województw</a><br>
+<a href="screeny/sprint-29-11-13-12/obszary-filtr-po.jpg">Screen „po”: filtr mazowieckie</a><br>
+<a href="screeny/sprint-29-11-13-12/obszary-szukaj-po.jpg">Screen „po”: wyszukiwanie „lodz”</a>
+</td>
+</tr>
+
 </tbody>
 </table>
 
@@ -656,13 +685,14 @@ brak
 |---|---|---|
 | Zamknięte | 10 | #51, #52, #53, #62, #63, #64, #65, #66, #67, #68 |
 | Epik | zamknięty | #61, 13.12.2026 |
+| W toku | 1 | #71 (gotowe na gałęzi, czeka na PR) |
 
 | Wykonawca | Zadania | Commity na <code>main</code> |
 |---|---|---|
 | marcelplona | #62, #68 | a8b9951, 9f96170 |
 | Damian Przedlacki | #53, #67 | a312cfb, a426499 (PR #54) |
 | Filip Moczydłowski | #65 | 9a26a6f |
-| Mateusz Gryczan | #66 | 95cadaa |
+| Mateusz Gryczan | #66, #71 | 95cadaa, #71: gałąź <code>feat/71-obszary</code> |
 | Norbert Niemyjski | #64 | 697a123 |
 | Katarzyna Milewska | #63 | 6f011a8 |
 
@@ -670,3 +700,14 @@ brak
 - **#64 (Norbert Niemyjski):** plik <code>moja-pozycja.tsx</code> przeniesiony do <code>src/dodatki/</code> w <code>b448611</code>, skąd aplikacja wczytuje dodatki.
 - **#53 (Damian Przedlacki):** PR #54 czekał na merge od 29.11.2026. Przed scaleniem sprawdzony z aktualnym <code>main</code> (z językiem kaszubskim i dodatkami): bez konfliktów, 77 testów i build przechodzą. Scalony przez „Squash and merge” 13.12.2026, potem zamknięte #53 i epik #61.
 - Po każdym commicie <code>npm test</code> (77 testów po scaleniu #54) i <code>npm run build</code> przechodzą.
+- **#71 (Mateusz Gryczan):** największa funkcja sprintu, zaczęta i zrobiona 13.12.2026. Lupa pod przyciskiem „i” otwiera panel „Obszary” z listą 16 województw, a w nich powiatów i gmin, z liczbą punktów schronienia i paskiem udziałów Dostępności. Wyszukiwarka działa offline i bez polskich znaków („lodz” znajduje Łódź), domyka też #10. Wybór obszaru przybliża mapę i zostawia na niej tylko jego punkty. Przy okazji panel boczny na komputerze nie przewija już treści pod legendą. Dane PSP odświeżone (stan z 10.11.2026, 88 218 rekordów). Na gałęzi przechodzi 90 testów i <code>npm run build</code>. Sprawdzone ręcznie na telefonie 390×844 i na komputerze w ciemnym motywie.
+
+<table>
+<tr><th>Przed</th><th>Po: lista województw</th><th>Po: filtr mazowieckie</th><th>Po: wyszukiwanie „lodz”</th></tr>
+<tr>
+<td><img src="screeny/sprint-29-11-13-12/obszary-przed.jpg" width="190"></td>
+<td><img src="screeny/sprint-29-11-13-12/obszary-lista-po.jpg" width="190"></td>
+<td><img src="screeny/sprint-29-11-13-12/obszary-filtr-po.jpg" width="190"></td>
+<td><img src="screeny/sprint-29-11-13-12/obszary-szukaj-po.jpg" width="190"></td>
+</tr>
+</table>

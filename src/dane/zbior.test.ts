@@ -16,8 +16,23 @@ describe('zbiór punktów schronienia z CSV PSP', () => {
       STAN,
     );
     expect(odczytajZbior(zbior).punkty).toEqual([
-      { id: 'OZO-1', lat: 50.4, lng: 17.1, adres: 'Rynek 1', gmina: 'Otmuchów', d: 0 },
+      { id: 'OZO-1', lat: 50.4, lng: 17.1, adres: 'Rynek 1', gmina: 'Otmuchów', powiat: 'pow. nyski', wojewodztwo: 'opolskie', d: 0 },
     ]);
+  });
+
+  it('zapisuje województwa i powiaty jako słowniki, a powiat o tej samej nazwie w dwóch województwach osobno', () => {
+    const zbior = zbudujZbior(
+      csv(
+        'OZO-1,,,,Bielsko-Biała,pow. bielski,śląskie,49.8,19.0,A,Całodobowa',
+        'OZO-2,,,,Bielsk Podlaski,pow. bielski,podlaskie,52.7,23.2,B,Na żądanie',
+        'OZO-3,,,,Szczyrk,pow. bielski,śląskie,49.7,19.0,C,Na żądanie',
+      ),
+      STAN,
+    );
+    expect(zbior.wojewodztwa).toEqual(['śląskie', 'podlaskie']);
+    expect(zbior.powiaty).toEqual([[0, 'pow. bielski'], [1, 'pow. bielski']]);
+    expect(zbior.p).toEqual([0, 1, 0]);
+    expect(odczytajZbior(zbior).punkty.map((p) => p.wojewodztwo)).toEqual(['śląskie', 'podlaskie', 'śląskie']);
   });
 
   it('zamienia trzy wartości Dostępności na kody 0, 1, 2', () => {
@@ -113,7 +128,9 @@ describe('zbiór punktów schronienia z CSV PSP', () => {
 });
 
 describe('szczegóły punktu schronienia', () => {
-  const punkt = { id: 'OZO-1', lat: 50.4, lng: 17.1, adres: 'Rynek 1', gmina: 'Otmuchów', d: 2 } as const;
+  const punkt = {
+    id: 'OZO-1', lat: 50.4, lng: 17.1, adres: 'Rynek 1', gmina: 'Otmuchów', powiat: 'pow. nyski', wojewodztwo: 'opolskie', d: 2,
+  } as const;
 
   it('podaje adres, gminę oraz nazwę i opis Dostępności', () => {
     expect(szczegolyPunktu(punkt)).toMatchObject({
@@ -162,7 +179,7 @@ describe('filtr Dostępności', () => {
 });
 
 describe('liczniki punktów schronienia w widoku', () => {
-  const punkt = (lat: number, lng: number, d: Dostepnosc) => ({ id: 'OZO', lat, lng, adres: '', gmina: '', d });
+  const punkt = (lat: number, lng: number, d: Dostepnosc) => ({ id: 'OZO', lat, lng, adres: '', gmina: '', powiat: '', wojewodztwo: '', d });
   const widok = { zachod: 17, poludnie: 50, wschod: 18, polnoc: 51 };
 
   it('liczy osobno każdą Dostępność w prostokącie widoku', () => {
@@ -182,7 +199,7 @@ describe('liczniki punktów schronienia w widoku', () => {
 });
 
 describe('statystyki zbioru na stronie głównej', () => {
-  const punkt = (d: Dostepnosc) => ({ id: 'OZO', lat: 50, lng: 17, adres: '', gmina: '', d });
+  const punkt = (d: Dostepnosc) => ({ id: 'OZO', lat: 50, lng: 17, adres: '', gmina: '', powiat: '', wojewodztwo: '', d });
 
   it('liczy punkty schronienia każdej Dostępności w całym zbiorze', () => {
     expect(policzDostepnosci([punkt(2), punkt(0), punkt(2), punkt(2), punkt(1)])).toEqual([1, 1, 3]);
