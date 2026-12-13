@@ -689,14 +689,15 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/72"
 </td>
 <td>Mateusz Gryczan</td>
 <td>
-Zadanie na GitHubie, gałąź <code>feat/73-zasiegi</code>
+Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/74">#74</a> ze screenami przed/po
 </td>
 <td>
 <b>13.12.2026, 09:18</b> – założenie zadania<br>
-<b>13.12.2026, 09:37</b> – funkcja gotowa i sprawdzona na gałęzi
+<b>13.12.2026, 09:37</b> – funkcja gotowa i sprawdzona na gałęzi<br>
+<b>13.12.2026, 09:41</b> – otwarcie PR-a, czeka na merge
 </td>
 <td>
-gałąź <code>feat/73-zasiegi</code>, PR do <code>main</code> w przygotowaniu
+<a href="https://github.com/gryczanm/schron-app/commit/1ea1877">1ea1877</a> na gałęzi <code>feat/73-zasiegi</code> (PR #74)
 </td>
 <td>
 <a href="adr/0003-edukacyjne-zasiegi-spoza-psp.md">ADR-0003</a><br>
@@ -717,14 +718,14 @@ gałąź <code>feat/73-zasiegi</code>, PR do <code>main</code> w przygotowaniu
 |---|---|---|
 | Zamknięte | 12 | #10, #51, #52, #53, #62, #63, #64, #65, #66, #67, #68, #71 |
 | Epik | zamknięty | #61, 13.12.2026 |
-| W toku | 1 | #73 (gotowe na gałęzi, czeka na PR) |
+| W toku | 1 | #73 (PR #74 czeka na merge) |
 
 | Wykonawca | Zadania | Commity na <code>main</code> |
 |---|---|---|
 | marcelplona | #62, #68 | a8b9951, 9f96170 |
 | Damian Przedlacki | #53, #67 | a312cfb, a426499 (PR #54) |
 | Filip Moczydłowski | #65 | 9a26a6f |
-| Mateusz Gryczan | #66, #71, #73 | 95cadaa, 68f8408 (PR #72, merge 1f7c612), #73: gałąź <code>feat/73-zasiegi</code> |
+| Mateusz Gryczan | #66, #71, #73 | 95cadaa, 68f8408 (PR #72, merge 1f7c612), 1ea1877 (PR #74, czeka na merge) |
 | Norbert Niemyjski | #64 | 697a123 |
 | Katarzyna Milewska | #63 | 6f011a8 |
 
