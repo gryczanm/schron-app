@@ -693,11 +693,12 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/74"
 </td>
 <td>
 <b>13.12.2026, 09:18</b> – założenie zadania<br>
-<b>13.12.2026, 09:37</b> – funkcja gotowa i sprawdzona na gałęzi<br>
-<b>13.12.2026, 09:41</b> – otwarcie PR-a, czeka na merge
+<b>13.12.2026, 09:41</b> – merge PR-a, zadanie zamknięte automatycznie („Closes #73”)
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/commit/1ea1877">1ea1877</a> na gałęzi <code>feat/73-zasiegi</code> (PR #74)
+<a href="https://github.com/gryczanm/schron-app/commit/1ea1877">1ea1877</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/1f22d92">1f22d92</a> (raport)<br>
+<a href="https://github.com/gryczanm/schron-app/commit/fa65fb9">fa65fb9</a> (merge PR #74)
 </td>
 <td>
 <a href="adr/0003-edukacyjne-zasiegi-spoza-psp.md">ADR-0003</a><br>
@@ -716,16 +717,15 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/74"
 
 | | Liczba | Zadania |
 |---|---|---|
-| Zamknięte | 12 | #10, #51, #52, #53, #62, #63, #64, #65, #66, #67, #68, #71 |
+| Zamknięte | 13 | #10, #51, #52, #53, #62, #63, #64, #65, #66, #67, #68, #71, #73 |
 | Epik | zamknięty | #61, 13.12.2026 |
-| W toku | 1 | #73 (PR #74 czeka na merge) |
 
 | Wykonawca | Zadania | Commity na <code>main</code> |
 |---|---|---|
 | marcelplona | #62, #68 | a8b9951, 9f96170 |
 | Damian Przedlacki | #53, #67 | a312cfb, a426499 (PR #54) |
 | Filip Moczydłowski | #65 | 9a26a6f |
-| Mateusz Gryczan | #66, #71, #73 | 95cadaa, 68f8408 (PR #72, merge 1f7c612), 1ea1877 (PR #74, czeka na merge) |
+| Mateusz Gryczan | #66, #71, #73 | 95cadaa, 68f8408 (PR #72, merge 1f7c612), 1ea1877 (PR #74, merge fa65fb9) |
 | Norbert Niemyjski | #64 | 697a123 |
 | Katarzyna Milewska | #63 | 6f011a8 |
 
@@ -744,7 +744,7 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/74"
 <td><img src="screeny/sprint-29-11-13-12/obszary-szukaj-po.jpg" width="190"></td>
 </tr>
 </table>
-- **#73 (Mateusz Gryczan):** warstwa edukacyjna „Zasięgi broni”, zrobiona 13.12.2026 po #71. Przycisk obok lupy otwiera panel z zastrzeżeniem „materiał edukacyjny, nie prognoza ataku”. Są w nim 4 systemy z otwartych źródeł: artyleria lufowa ok. 30 km, Tornado-S ok. 120 km, Polonez-M ok. 300 km (tylko Białoruś), Iskander-M ok. 500 km. Każdy ma link do źródła i liczbę punktów schronienia w zasięgu. W zasięgu Iskandera jest 88 013 z 88 218 punktów. Linie liczone są od granicy, czyli najbliższego możliwego miejsca startu. Pierścienie artylerii wokół Obwodu Królewieckiego i Białorusi są osobne, co widać w przesmyku suwalskim. Decyzję o pierwszych danych spoza PSP opisuje ADR-0003. Przechodzi 101 testów i <code>npm run build</code>. Sprawdzone ręcznie na telefonie 390×844 i na komputerze w ciemnym motywie.
+- **#73 (Mateusz Gryczan):** warstwa edukacyjna „Zasięgi broni”, zrobiona 13.12.2026 po #71. Przycisk obok lupy otwiera panel z zastrzeżeniem „materiał edukacyjny, nie prognoza ataku”. Są w nim 4 systemy z otwartych źródeł: artyleria lufowa ok. 30 km, Tornado-S ok. 120 km, Polonez-M ok. 300 km (tylko Białoruś), Iskander-M ok. 500 km. Każdy ma link do źródła i liczbę punktów schronienia w zasięgu. W zasięgu Iskandera jest 88 013 z 88 218 punktów. Linie liczone są od granicy, czyli najbliższego możliwego miejsca startu. Pierścienie artylerii wokół Obwodu Królewieckiego i Białorusi są osobne, co widać w przesmyku suwalskim. Decyzję o pierwszych danych spoza PSP opisuje ADR-0003. Przechodzi 101 testów i <code>npm run build</code>. Sprawdzone ręcznie na telefonie 390×844 i na komputerze w ciemnym motywie. PR #74 scalony 13.12.2026 o 09:41 jako merge commit <code>fa65fb9</code>. Tym razem PR miał angielskie „Closes #73”, więc GitHub sam zamknął zadanie.
 
 <table>
 <tr><th>Przed</th><th>Po: panel</th><th>Po: mapa</th></tr>
