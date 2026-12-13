@@ -37,3 +37,7 @@ _Avoid_: tryb nocny, oświetlenie
 **Obszar**:
 Województwo, powiat albo gmina według pól zbioru PSP, a nie według granic na mapie. Wybrany obszar przybliża mapę i zostawia na niej tylko swoje punkty schronienia. Gmina „Nieznana” nie jest obszarem.
 _Avoid_: region, rejon, strefa
+
+**Zasięg**:
+Przybliżony zasięg systemu uzbrojenia z otwartych źródeł, liczony od granicy Białorusi albo Obwodu Królewieckiego. Aplikacja pokazuje zasięgi tylko jako materiał edukacyjny w warstwie wyłączonej domyślnie, nigdy jako prognozę ataku ani alarm (ADR-0003).
+_Avoid_: strefa rażenia, zagrożenie, tryb wojenny

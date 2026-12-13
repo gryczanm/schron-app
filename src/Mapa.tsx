@@ -4,7 +4,7 @@ import Map, {
   useMap, type MapLayerMouseEvent, type MapRef,
 } from 'react-map-gl/maplibre';
 import type { ExpressionSpecification, GeoJSONSource, StyleSpecification } from 'maplibre-gl';
-import type { FeatureCollection, Point } from 'geojson';
+import type { FeatureCollection, MultiLineString, Point } from 'geojson';
 import { KOLOR_DOSTEPNOSCI, type Prostokat, type Punkt } from './dane/zbior.ts';
 import { przekierujGlify, wczytajStyl } from './podklad.ts';
 import { przeciwne, zapisaneJednostki, zapiszJednostki, type Jednostki } from './skala.ts';
@@ -35,11 +35,12 @@ type Wlasciwosci = {
   centrujWybrany: boolean; // false podczas Prowadzenia, bo wtedy kamerą steruje Prowadzenie
   onWidok: (widok: Prostokat) => void; // od razu po utworzeniu mapy i po każdym zakończonym ruchu
   pokaz?: Prostokat | null; // obszar do pokazania; nowy obiekt przybliża mapę, także do tego samego obszaru
+  zasiegi?: FeatureCollection<MultiLineString, { kolor: string; etykieta: string }> | null; // warstwa edukacyjna (#73)
   panel: RefObject<HTMLElement>; // część ekranu zasłonięta przez panel
   children?: ReactNode; // dodatkowe warstwy mapy (Prowadzenie)
 };
 
-export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centrujWybrany, onWidok, pokaz, panel, children }: Wlasciwosci) {
+export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centrujWybrany, onWidok, pokaz, zasiegi, panel, children }: Wlasciwosci) {
   const mapa = useRef<MapRef>(null);
   const zwinieta = useRef(false);
   const [nadObiektem, setNadObiektem] = useState(false);
@@ -127,6 +128,28 @@ export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centruj
       <Skala />
       <AttributionControl position="bottom-right" compact />
       <ZglosWidok onWidok={onWidok} />
+      {/* Linie zasięgów leżą pod punktami schronienia, żeby nie zasłaniały klastrów. */}
+      {zasiegi && (
+        <Source id="zasiegi" type="geojson" data={zasiegi}>
+          <Layer
+            id="zasiegi-linia"
+            type="line"
+            beforeId={geojson ? 'klaster' : undefined}
+            layout={{ 'line-join': 'round' }}
+            paint={{ 'line-color': ['get', 'kolor'], 'line-width': 2.5, 'line-opacity': 0.9 }}
+          />
+          <Layer
+            id="zasiegi-podpis"
+            type="symbol"
+            beforeId={geojson ? 'klaster' : undefined}
+            layout={{
+              'symbol-placement': 'line', 'symbol-spacing': 350, 'text-field': ['get', 'etykieta'],
+              'text-font': ['Noto Sans Bold'], 'text-size': 12, 'text-offset': [0, -0.8],
+            }}
+            paint={{ 'text-color': ['get', 'kolor'], 'text-halo-color': '#fff', 'text-halo-width': 2 }}
+          />
+        </Source>
+      )}
       {geojson && (
         <Source
           id="punkty"
