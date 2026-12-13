@@ -1,6 +1,6 @@
 # Raport wykonania zadań
 
-Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, terminy, commity, dokumentacja i testy. Daty pochodzą z GitHuba (założenie zadania i merge do `main`). Stan na 28.11.2026, po merge’u wszystkich PR-ów sprintu i wdrożeniu na GitHub Pages.
+Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, terminy, commity, dokumentacja i testy. Daty pochodzą z GitHuba (założenie zadania i merge do `main`). Stan na 13.12.2026, po sprincie 29.11–13.12.2026 i wdrożeniu na GitHub Pages.
 
 ## Zespół
 
@@ -189,7 +189,8 @@ Termin sprintu: od niedzieli 22.11.2026 do niedzieli 29.11.2026. Wszystkie PR-y 
 <td>Katarzyna Milewska</td>
 <td>Zadania na GitHubie, commit bezpośrednio na <code>main</code> (bez PR-a)</td>
 <td>
-<b>22.11.2026 – 29.11.2026</b>
+<b>28.11.2026, 11:58</b> – commit <code>339eb18</code> na <code>main</code><br>
+<b>28.11.2026, 12:03–12:06</b> – założenie i zamknięcie zadań #31–#34
 </td>
 <td>
 <a href="https://github.com/gryczanm/schron-app/commit/339eb18">339eb18</a>
@@ -438,3 +439,235 @@ Pod liczbą „Wszystkie” jest pasek proporcji trzech Dostępności (22% / 9% 
 <td><img src="screeny/sprint-23-29-11/strona-glowna-po.png" width="250"></td>
 </tr>
 </table>
+
+## Sprint 29.11–13.12.2026
+
+Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/61">#61</a> <b>Dodatki: małe funkcje w osobnych plikach</b>. Najpierw zadanie z gniazdami w <code>src/App.tsx</code> (#62), potem każdy dodatek to jeden nowy plik w <code>src/dodatki/</code>, więc zadania szły równolegle i bez konfliktów. Dodatki wchodziły jednym commitem prosto na <code>main</code> albo przez PR scalany „Squash and merge”, bez merge commitów. Do sprintu należą też latarka (#51, #52) i skala mapy (#53), założone 29.11.2026 przed epikiem.
+
+Termin sprintu: od niedzieli 29.11.2026 do niedzieli 13.12.2026. Aplikacja: <a href="https://gryczanm.github.io/schron-app/">gryczanm.github.io/schron-app</a>.
+
+<table>
+<thead>
+<tr>
+<th>Wykonanie zadań</th>
+<th>Wykonawca</th>
+<th>Raportowanie wykonania zadań</th>
+<th>Terminy</th>
+<th>Ładowanie wyników pracy do repozytorium</th>
+<th>Dokumentacja</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/51">#51</a> <b>Latarka w panelu „i”</b>
+<ul>
+<li><a href="https://github.com/gryczanm/schron-app/issues/52">#52</a> <b>Teksty latarki PL/EN/DE i pojęcie „Latarka” w słowniczku</b></li>
+</ul>
+</td>
+<td>marcelplona</td>
+<td>
+Zadania na GitHubie, commit bezpośrednio na <code>main</code> (bez PR-a)
+</td>
+<td>
+<b>29.11.2026, 10:05</b> – commit na <code>main</code><br>
+<b>29.11.2026, 10:08–10:11</b> – założenie i zamknięcie zadań
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/c26476c">c26476c</a>
+</td>
+<td>
+<a href="../GLOSSARY.md">Glosariusz: Latarka</a><br>
+brak screenów
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/53">#53</a> <b>Skala mapy z przełączaniem na stopy</b>
+</td>
+<td>Damian Przedlacki</td>
+<td>
+Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/54">#54</a> (otwarty, czeka na merge), komentarz „Po wykonaniu” w issue
+</td>
+<td>
+<b>29.11.2026, 12:34</b> – założenie zadania i PR-a<br>
+<b>nie zmergowane</b> do 13.12.2026
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/571f5be">571f5be</a> (screeny, gałąź <code>feat/skala-mapy</code>)
+</td>
+<td>
+Screeny „przed” i „po” w komentarzu do issue (<code>docs/screeny/sprint-29-11-13-12/</code> na gałęzi)
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/62">#62</a> <b>Gniazda na dodatki w App.tsx</b>
+</td>
+<td>marcelplona</td>
+<td>
+Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/69">#69</a>, komentarz „Po wykonaniu” w issue
+</td>
+<td>
+<b>11.12.2026, 19:15</b> – założenie zadania<br>
+<b>11.12.2026, 21:01</b> – squash merge PR-a
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/a8b9951">a8b9951</a>
+</td>
+<td>
+<a href="../src/dodatki/README.md">src/dodatki/README.md</a>: kontrakt dodatku i gniazda
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/68">#68</a> <b>Dodanie języka kaszubskiego</b>
+</td>
+<td>marcelplona</td>
+<td>
+Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/70">#70</a>, komentarz „Po wykonaniu” w issue
+</td>
+<td>
+<b>11.12.2026, 19:22</b> – założenie zadania<br>
+<b>11.12.2026, 21:02</b> – squash merge PR-a
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/9f96170">9f96170</a>
+</td>
+<td>
+<code>public/dane/poradnik.csb.json</code>: poradnik po kaszubsku
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/67">#67</a> <b>Link „Otwórz w OpenStreetMap” w panelu punktu</b>
+</td>
+<td>Damian Przedlacki</td>
+<td>
+Zadanie na GitHubie, commit na <code>main</code>, komentarze „Przed” i „Po wykonaniu” ze screenami w issue
+</td>
+<td>
+<b>11.12.2026, 19:15</b> – założenie zadania<br>
+<b>12.12.2026, 07:48</b> – commit na <code>main</code>
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/a312cfb">a312cfb</a>
+</td>
+<td>
+Screeny „przed” i „po” (PL, EN) w komentarzach do issue
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/65">#65</a> <b>Przycisk „Pełny ekran” w panelu „i”</b>
+</td>
+<td>Filip Moczydłowski</td>
+<td>
+Zadanie na GitHubie, commit na <code>main</code>, <b>brak</b> komentarza „Po wykonaniu”
+</td>
+<td>
+<b>11.12.2026, 19:15</b> – założenie zadania<br>
+<b>12.12.2026, 14:09</b> – commit na <code>main</code>
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/9a26a6f">9a26a6f</a>
+</td>
+<td>
+brak
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/66">#66</a> <b>Przycisk „Poleć aplikację” w panelu „i”</b>
+</td>
+<td>Mateusz Gryczan</td>
+<td>
+Zadanie na GitHubie, commit na <code>main</code>, <b>brak</b> komentarza „Po wykonaniu”
+</td>
+<td>
+<b>11.12.2026, 19:15</b> – założenie zadania<br>
+<b>12.12.2026, 14:12</b> – commit na <code>main</code>
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/95cadaa">95cadaa</a>
+</td>
+<td>
+brak
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/64">#64</a> <b>Przycisk „Pokaż moją pozycję” w panelu „i”</b>
+</td>
+<td>Norbert Niemyjski</td>
+<td>
+Zadanie na GitHubie, commit na <code>main</code>, <b>brak</b> komentarza „Po wykonaniu”
+</td>
+<td>
+<b>11.12.2026, 19:15</b> – założenie zadania<br>
+<b>12.12.2026, 17:45</b> – commit na <code>main</code><br>
+<b>13.12.2026</b> – poprawka położenia pliku (marcelplona)
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/697a123">697a123</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/b448611">b448611</a> (przeniesienie pliku do <code>src/dodatki/</code>)
+</td>
+<td>
+brak
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/63">#63</a> <b>Link „Zobacz w Street View” w panelu punktu</b>
+</td>
+<td>Katarzyna Milewska (dodane za nią przez marcelplona)</td>
+<td>
+Zadanie na GitHubie, commit na <code>main</code>, <b>brak</b> komentarza „Po wykonaniu”
+</td>
+<td>
+<b>11.12.2026, 19:15</b> – założenie zadania<br>
+<b>13.12.2026, 08:05</b> – commit na <code>main</code> za wykonawczynię
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/45352da">45352da</a>
+</td>
+<td>
+brak
+</td>
+</tr>
+
+</tbody>
+</table>
+
+### Podsumowanie sprintu
+
+| | Liczba | Zadania |
+|---|---|---|
+| Zamknięte | 9 | #51, #52, #62, #63, #64, #65, #66, #67, #68 |
+| Otwarte w sprincie | 1 | #53 (PR #54 czeka na merge od 29.11.2026) |
+| Epik | otwarty | #61: wszystkie jego zadania są zamknięte, można go zamknąć |
+| Bez wykonawcy, na kolejny sprint | 6 | #55 (błąd atrybucji mapy), #56, #57, #58, #59, #60 |
+
+| Wykonawca | Zadania | Commity na <code>main</code> |
+|---|---|---|
+| marcelplona | #51, #52, #62, #68 | c26476c, a8b9951, 9f96170 |
+| Damian Przedlacki | #53, #67 | a312cfb (#53 na gałęzi, niezmergowane) |
+| Filip Moczydłowski | #65 | 9a26a6f |
+| Mateusz Gryczan | #66 | 95cadaa |
+| Norbert Niemyjski | #64 | 697a123 |
+| Katarzyna Milewska | #63 | brak własnego commita, dodane za nią w 45352da |
+
+**Uwagi z kontroli 13.12.2026:**
+- **#63 (Katarzyna Milewska):** do 13.12.2026 nie było commita. Dodatek <code>src/dodatki/street-view.tsx</code> dodał za nią marcelplona w <code>45352da</code>, według opisu zadania. Zadanie zamknęło się z commitem.
+- **#64 (Norbert Niemyjski):** plik <code>moja-pozycja.tsx</code> trafił do katalogu głównego repo zamiast do <code>src/dodatki/</code>, więc aplikacja go nie wczytywała, mimo że zadanie było zamknięte. Przeniesiony bez zmian treści w <code>b448611</code>.
+- **Brak komentarza „Po wykonaniu” ze screenem:** #63, #64, #65, #66. Do uzupełnienia przez wykonawców.
+- Po każdym commicie <code>npm test</code> (72 testy) i <code>npm run build</code> przechodzą.
