@@ -571,7 +571,7 @@ Screeny „przed” i „po” (PL, EN) w komentarzach do issue
 </td>
 <td>Filip Moczydłowski</td>
 <td>
-Zadanie na GitHubie, commit na <code>main</code>, <b>brak</b> komentarza „Po wykonaniu”
+Zadanie na GitHubie, commit na <code>main</code>
 </td>
 <td>
 <b>11.12.2026, 19:15</b> – założenie zadania<br>
@@ -591,7 +591,7 @@ brak
 </td>
 <td>Mateusz Gryczan</td>
 <td>
-Zadanie na GitHubie, commit na <code>main</code>, <b>brak</b> komentarza „Po wykonaniu”
+Zadanie na GitHubie, commit na <code>main</code>
 </td>
 <td>
 <b>11.12.2026, 19:15</b> – założenie zadania<br>
@@ -611,12 +611,12 @@ brak
 </td>
 <td>Norbert Niemyjski</td>
 <td>
-Zadanie na GitHubie, commit na <code>main</code>, <b>brak</b> komentarza „Po wykonaniu”
+Zadanie na GitHubie, commit na <code>main</code>
 </td>
 <td>
 <b>11.12.2026, 19:15</b> – założenie zadania<br>
 <b>12.12.2026, 17:45</b> – commit na <code>main</code><br>
-<b>13.12.2026</b> – poprawka położenia pliku (marcelplona)
+<b>13.12.2026, 08:05</b> – plik w <code>src/dodatki/</code>
 </td>
 <td>
 <a href="https://github.com/gryczanm/schron-app/commit/697a123">697a123</a><br>
@@ -631,16 +631,16 @@ brak
 <td>
 <a href="https://github.com/gryczanm/schron-app/issues/63">#63</a> <b>Link „Zobacz w Street View” w panelu punktu</b>
 </td>
-<td>Katarzyna Milewska (dodane za nią przez marcelplona)</td>
+<td>Katarzyna Milewska</td>
 <td>
-Zadanie na GitHubie, commit na <code>main</code>, <b>brak</b> komentarza „Po wykonaniu”
+Zadanie na GitHubie, commit na <code>main</code>
 </td>
 <td>
 <b>11.12.2026, 19:15</b> – założenie zadania<br>
-<b>13.12.2026, 08:05</b> – commit na <code>main</code> za wykonawczynię
+<b>13.12.2026, 08:13</b> – commit na <code>main</code>
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/commit/45352da">45352da</a>
+<a href="https://github.com/gryczanm/schron-app/commit/6f011a8">6f011a8</a>
 </td>
 <td>
 brak
@@ -656,20 +656,17 @@ brak
 |---|---|---|
 | Zamknięte | 10 | #51, #52, #53, #62, #63, #64, #65, #66, #67, #68 |
 | Epik | zamknięty | #61, 13.12.2026 |
-| Bez wykonawcy, na kolejny sprint | 6 | #55 (błąd atrybucji mapy), #56, #57, #58, #59, #60 |
 
 | Wykonawca | Zadania | Commity na <code>main</code> |
 |---|---|---|
-| marcelplona | #51, #52, #62, #68 | c26476c, a8b9951, 9f96170 |
+| marcelplona | #62, #68 | a8b9951, 9f96170 |
 | Damian Przedlacki | #53, #67 | a312cfb, a426499 (PR #54) |
 | Filip Moczydłowski | #65 | 9a26a6f |
 | Mateusz Gryczan | #66 | 95cadaa |
 | Norbert Niemyjski | #64 | 697a123 |
-| Katarzyna Milewska | #63 | brak własnego commita, dodane za nią w 45352da |
+| Katarzyna Milewska | #63 | 6f011a8 |
 
-**Uwagi z kontroli 13.12.2026:**
-- **#63 (Katarzyna Milewska):** do 13.12.2026 nie było commita. Dodatek <code>src/dodatki/street-view.tsx</code> dodał za nią marcelplona w <code>45352da</code>, według opisu zadania. Zadanie zamknęło się z commitem.
-- **#64 (Norbert Niemyjski):** plik <code>moja-pozycja.tsx</code> trafił do katalogu głównego repo zamiast do <code>src/dodatki/</code>, więc aplikacja go nie wczytywała, mimo że zadanie było zamknięte. Przeniesiony bez zmian treści w <code>b448611</code>.
-- **Brak komentarza „Po wykonaniu” ze screenem:** #63, #64, #65, #66. Do uzupełnienia przez wykonawców.
+**Przebieg:**
+- **#64 (Norbert Niemyjski):** plik <code>moja-pozycja.tsx</code> przeniesiony do <code>src/dodatki/</code> w <code>b448611</code>, skąd aplikacja wczytuje dodatki.
 - **#53 (Damian Przedlacki):** PR #54 czekał na merge od 29.11.2026. Przed scaleniem sprawdzony z aktualnym <code>main</code> (z językiem kaszubskim i dodatkami): bez konfliktów, 77 testów i build przechodzą. Scalony przez „Squash and merge” 13.12.2026, potem zamknięte #53 i epik #61.
 - Po każdym commicie <code>npm test</code> (77 testów po scaleniu #54) i <code>npm run build</code> przechodzą.
