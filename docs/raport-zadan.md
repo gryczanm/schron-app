@@ -658,14 +658,15 @@ brak
 </td>
 <td>Mateusz Gryczan</td>
 <td>
-Zadanie na GitHubie, gałąź <code>feat/71-obszary</code>
+Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/72">#72</a> ze screenami przed/po
 </td>
 <td>
 <b>13.12.2026, 09:00</b> – założenie zadania<br>
-<b>13.12.2026, 09:07</b> – funkcja gotowa i sprawdzona na gałęzi
+<b>13.12.2026, 09:08</b> – merge PR-a
 </td>
 <td>
-gałąź <code>feat/71-obszary</code>, PR do <code>main</code> w przygotowaniu
+<a href="https://github.com/gryczanm/schron-app/commit/68f8408">68f8408</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/1f7c612">1f7c612</a> (merge PR #72)
 </td>
 <td>
 <a href="../GLOSSARY.md">Glosariusz: Obszar</a><br>
@@ -683,16 +684,15 @@ gałąź <code>feat/71-obszary</code>, PR do <code>main</code> w przygotowaniu
 
 | | Liczba | Zadania |
 |---|---|---|
-| Zamknięte | 10 | #51, #52, #53, #62, #63, #64, #65, #66, #67, #68 |
+| Zamknięte | 12 | #10, #51, #52, #53, #62, #63, #64, #65, #66, #67, #68, #71 |
 | Epik | zamknięty | #61, 13.12.2026 |
-| W toku | 1 | #71 (gotowe na gałęzi, czeka na PR) |
 
 | Wykonawca | Zadania | Commity na <code>main</code> |
 |---|---|---|
 | marcelplona | #62, #68 | a8b9951, 9f96170 |
 | Damian Przedlacki | #53, #67 | a312cfb, a426499 (PR #54) |
 | Filip Moczydłowski | #65 | 9a26a6f |
-| Mateusz Gryczan | #66, #71 | 95cadaa, #71: gałąź <code>feat/71-obszary</code> |
+| Mateusz Gryczan | #66, #71 | 95cadaa, 68f8408 (PR #72, merge 1f7c612) |
 | Norbert Niemyjski | #64 | 697a123 |
 | Katarzyna Milewska | #63 | 6f011a8 |
 
@@ -700,7 +700,7 @@ gałąź <code>feat/71-obszary</code>, PR do <code>main</code> w przygotowaniu
 - **#64 (Norbert Niemyjski):** plik <code>moja-pozycja.tsx</code> przeniesiony do <code>src/dodatki/</code> w <code>b448611</code>, skąd aplikacja wczytuje dodatki.
 - **#53 (Damian Przedlacki):** PR #54 czekał na merge od 29.11.2026. Przed scaleniem sprawdzony z aktualnym <code>main</code> (z językiem kaszubskim i dodatkami): bez konfliktów, 77 testów i build przechodzą. Scalony przez „Squash and merge” 13.12.2026, potem zamknięte #53 i epik #61.
 - Po każdym commicie <code>npm test</code> (77 testów po scaleniu #54) i <code>npm run build</code> przechodzą.
-- **#71 (Mateusz Gryczan):** największa funkcja sprintu, zaczęta i zrobiona 13.12.2026. Lupa pod przyciskiem „i” otwiera panel „Obszary” z listą 16 województw, a w nich powiatów i gmin, z liczbą punktów schronienia i paskiem udziałów Dostępności. Wyszukiwarka działa offline i bez polskich znaków („lodz” znajduje Łódź), domyka też #10. Wybór obszaru przybliża mapę i zostawia na niej tylko jego punkty. Przy okazji panel boczny na komputerze nie przewija już treści pod legendą. Dane PSP odświeżone (stan z 10.11.2026, 88 218 rekordów). Na gałęzi przechodzi 90 testów i <code>npm run build</code>. Sprawdzone ręcznie na telefonie 390×844 i na komputerze w ciemnym motywie.
+- **#71 (Mateusz Gryczan):** największa funkcja sprintu, zaczęta i zrobiona 13.12.2026. Lupa pod przyciskiem „i” otwiera panel „Obszary” z listą 16 województw, a w nich powiatów i gmin, z liczbą punktów schronienia i paskiem udziałów Dostępności. Wyszukiwarka działa offline i bez polskich znaków („lodz” znajduje Łódź), domyka też #10. Wybór obszaru przybliża mapę i zostawia na niej tylko jego punkty. Przy okazji panel boczny na komputerze nie przewija już treści pod legendą. Dane PSP odświeżone (stan z 10.11.2026, 88 218 rekordów). Przechodzi 90 testów i <code>npm run build</code>. Sprawdzone ręcznie na telefonie 390×844 i na komputerze w ciemnym motywie. PR #72 scalony 13.12.2026 o 09:08 jako merge commit <code>1f7c612</code>, a nie przez „Squash and merge” jak reszta sprintu. Zamknięte #71 i #10, które PR wykonał. GitHub nie zamknął ich sam, bo nie rozpoznaje polskiego „Zamyka”, tylko angielskie „Closes”.
 
 <table>
 <tr><th>Przed</th><th>Po: lista województw</th><th>Po: filtr mazowieckie</th><th>Po: wyszukiwanie „lodz”</th></tr>
