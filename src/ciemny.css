@@ -135,4 +135,10 @@
   .maplibregl-ctrl-geolocate:not(.maplibregl-ctrl-geolocate-active, .maplibregl-ctrl-geolocate-background) .maplibregl-ctrl-icon {
     filter: invert(1);
   }
+
+  /* Skala mapy: podkład zostaje jasny, więc linia i napis dalej ciemne. Zmienia się tylko
+     obramowanie fokusu, żeby było widać je przy ciemnych przyciskach. */
+  .maplibregl-ctrl-scale:focus-visible {
+    outline-color: #93c5fd;
+  }
 }

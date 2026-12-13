@@ -76,6 +76,31 @@ body,
   border: 2px solid #0f172a;
 }
 
+/* Skala mapy jak w Google Maps: bez tła, napis nad cienką linią z krótkimi kreskami na końcach,
+   z jasną obwódką, żeby była czytelna na każdym podkładzie. Klik przełącza metry i stopy. */
+.maplibregl-ctrl-scale {
+  --skala: #3c4043;
+  --obwodka: #fff;
+  box-sizing: border-box;
+  padding: 0 4px 2px;
+  border: 0;
+  border-bottom: 2px solid var(--skala);
+  background:
+    linear-gradient(var(--skala), var(--skala)) left bottom / 2px 7px no-repeat,
+    linear-gradient(var(--skala), var(--skala)) right bottom / 2px 7px no-repeat;
+  color: var(--skala);
+  font: 600 11px/1.3 system-ui, sans-serif;
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+  filter: drop-shadow(0 0 1px var(--obwodka)) drop-shadow(0 0 1px var(--obwodka));
+  cursor: pointer;
+  user-select: none;
+}
+.maplibregl-ctrl-scale:focus-visible {
+  outline: 2px solid #1d4ed8;
+  outline-offset: 2px;
+}
+
 .panel {
   position: absolute;
   z-index: 3;

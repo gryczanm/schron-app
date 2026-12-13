@@ -18,6 +18,7 @@ const pl = {
     2: 'Zwykle zamknięty. Zarządca powinien udostępnić go po ogłoszeniu alarmu, w miarę możliwości – dostęp niegwarantowany.',
   },
   legenda: 'Filtr Dostępności',
+  skala: (naStopy: boolean) => `Skala mapy. Kliknij, aby przełączyć na ${naStopy ? 'stopy i mile' : 'metry i kilometry'}.`,
   gmina: (nazwa: string) => `Gmina: ${nazwa}`,
   stopka: {
     dane: (stan: string) => `Dane: KG PSP, CC BY 4.0 · stan z ${stan}`,
@@ -83,6 +84,7 @@ const en: Teksty = {
     2: 'Usually closed. The manager should open it once an alarm is announced, where possible – access not guaranteed.',
   },
   legenda: 'Availability filter',
+  skala: (naStopy: boolean) => `Map scale. Click to switch to ${naStopy ? 'feet and miles' : 'metres and kilometres'}.`,
   gmina: (nazwa: string) => `Municipality: ${nazwa}`,
   stopka: {
     dane: (stan: string) => `Data: KG PSP, CC BY 4.0 · as of ${stan}`,
@@ -146,6 +148,7 @@ const de: Teksty = {
     2: 'Meist geschlossen. Der Verwalter sollte ihn nach Auslösung eines Alarms nach Möglichkeit öffnen – Zugang nicht garantiert.',
   },
   legenda: 'Filter nach Zugänglichkeit',
+  skala: (naStopy: boolean) => `Kartenmaßstab. Klicken, um auf ${naStopy ? 'Fuß und Meilen' : 'Meter und Kilometer'} umzustellen.`,
   gmina: (nazwa: string) => `Gemeinde: ${nazwa}`,
   stopka: {
     dane: (stan: string) => `Daten: KG PSP, CC BY 4.0 · Stand ${stan}`,
