@@ -33,3 +33,7 @@ _Avoid_: nawigacja, trasa (trasa po ulicach to Google Maps)
 **Latarka**:
 Tryb aplikacji, w którym cały ekran jest biały i świeci jak latarka, np. w punkcie schronienia bez światła. Włącza się w panelu „i”, zamyka małym × w rogu.
 _Avoid_: tryb nocny, oświetlenie
+
+**Obszar**:
+Województwo, powiat albo gmina według pól zbioru PSP, a nie według granic na mapie. Wybrany obszar przybliża mapę i zostawia na niej tylko swoje punkty schronienia. Gmina „Nieznana” nie jest obszarem.
+_Avoid_: region, rejon, strefa

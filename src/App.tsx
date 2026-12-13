@@ -3,6 +3,7 @@
 // Podczas Prowadzenia ciemny pasek u góry i przyciski na dole zastępują legendę i panel.
 // Bez #mapa w adresie aplikacja pokazuje stronę główną.
 import { Component, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
+import { nalezy, zbudujObszary, type Obszar } from './dane/obszary.ts';
 import {
   DOSTEPNOSCI, KOLOR_DOSTEPNOSCI, odczytajZbior, policzWWidoku, przefiltruj, szczegolyPunktu,
   type Dostepnosc, type Prostokat, type Punkt, type Zbior, type ZwartyZbior,
@@ -10,6 +11,7 @@ import {
 import { PrzyciskLatarki } from './Latarka.tsx';
 import { Legenda } from './Legenda.tsx';
 import { Mapa } from './Mapa.tsx';
+import { Obszary } from './Obszary.tsx';
 import { Panel } from './Panel.tsx';
 import { DolProwadzenia, PasekProwadzenia, ProwadzenieNaMapie, useProwadzenie } from './Prowadzenie.tsx';
 import { StronaGlowna } from './StronaGlowna.tsx';
@@ -43,6 +45,11 @@ export function App() {
   const [wybranyIndeks, setWybranyIndeks] = useState<number | null>(null);
   const [wlaczone, setWlaczone] = useState<ReadonlySet<Dostepnosc>>(() => new Set(DOSTEPNOSCI));
   const [widok, setWidok] = useState<Prostokat | null>(null);
+  // Panel „Obszary” i filtr obszaru (#71). Obszary liczą się dopiero przy pierwszym otwarciu panelu.
+  const [obszaryOtwarte, setObszaryOtwarte] = useState(false);
+  const [obszary, setObszary] = useState<Obszar[] | null>(null);
+  const [obszar, setObszar] = useState<Obszar | null>(null);
+  const [pokaz, setPokaz] = useState<Prostokat | null>(null);
   const panel = useRef<HTMLElement>(null);
   const wybrany = (zbior && wybranyIndeks != null && zbior.punkty[wybranyIndeks]) || null;
   const prowadzenie = useProwadzenie(wybrany);
@@ -50,11 +57,26 @@ export function App() {
 
   const zamknij = () => {
     setInfo(false);
+    setObszaryOtwarte(false);
     setWybranyIndeks(null);
   };
   const wybierz = (i: number) => {
     setInfo(false);
+    setObszaryOtwarte(false);
     setWybranyIndeks(i);
+  };
+  const otworzObszary = () => {
+    if (!zbior) return;
+    if (!obszary) setObszary(zbudujObszary(zbior.punkty));
+    setInfo(false);
+    setWybranyIndeks(null);
+    setObszaryOtwarte(true);
+  };
+  // Wybór obszaru przybliża mapę i filtruje punkty. Na telefonie panel się zamyka, żeby odsłonić mapę.
+  const wybierzObszar = (o: Obszar | null) => {
+    setObszar(o);
+    if (o) setPokaz({ ...o.prostokat });
+    if (o && matchMedia('(max-width: 700px)').matches) setObszaryOtwarte(false);
   };
 
   useEffect(() => {
@@ -91,8 +113,17 @@ export function App() {
     if (wybrany && !nowe.has(wybrany.d)) setWybranyIndeks(null);
   };
 
-  const geojson = useMemo(() => (zbior ? przefiltruj(zbior.geojson, wlaczone) : undefined), [zbior, wlaczone]);
-  const wWidoku = useMemo(() => (zbior && widok ? policzWWidoku(zbior.punkty, widok) : null), [zbior, widok]);
+  // Filtr obszaru działa jak filtr Dostępności: mapa dostaje tylko punkty schronienia z wybranego obszaru.
+  const geojson = useMemo(() => {
+    if (!zbior) return undefined;
+    const g = przefiltruj(zbior.geojson, wlaczone);
+    return obszar ? { ...g, features: g.features.filter((f) => nalezy(zbior.punkty[f.properties.i], obszar)) } : g;
+  }, [zbior, wlaczone, obszar]);
+  const punktyObszaru = useMemo(
+    () => (zbior && obszar ? zbior.punkty.filter((p) => nalezy(p, obszar)) : zbior?.punkty),
+    [zbior, obszar],
+  );
+  const wWidoku = useMemo(() => (punktyObszaru && widok ? policzWWidoku(punktyObszaru, widok) : null), [punktyObszaru, widok]);
   const szczegoly = wybrany && szczegolyPunktu(wybrany);
 
   if (!naMapie) return <StronaGlowna zbior={zbior} />;
@@ -108,6 +139,7 @@ export function App() {
         onWskaz={prowadzi && prowadzenie.wskazywanie ? prowadzenie.wskaz : undefined}
         centrujWybrany={!prowadzi}
         onWidok={setWidok}
+        pokaz={pokaz}
         panel={panel}
       >
         {prowadzi && <ProwadzenieNaMapie cel={wybrany} p={prowadzenie} />}
@@ -120,15 +152,45 @@ export function App() {
       )}
       <div className="gora" hidden={prowadzi}>
         <Legenda wlaczone={wlaczone} przelacz={przelacz} wWidoku={wWidoku} />
-        <button
-          className={`przycisk-info${info ? ' aktywny' : ''}`}
-          aria-label={t.przyciski.informacje}
-          aria-expanded={info}
-          onClick={() => (info ? setInfo(false) : (setWybranyIndeks(null), setInfo(true)))}
-        >
-          i
-        </button>
+        <div className="gora-rzad">
+          <button
+            className={`przycisk-info${info ? ' aktywny' : ''}`}
+            aria-label={t.przyciski.informacje}
+            aria-expanded={info}
+            onClick={() => (info ? setInfo(false) : (setWybranyIndeks(null), setObszaryOtwarte(false), setInfo(true)))}
+          >
+            i
+          </button>
+          <button
+            className={`przycisk-info${obszaryOtwarte ? ' aktywny' : ''}`}
+            aria-label={t.przyciski.obszary}
+            title={t.przyciski.obszary}
+            aria-expanded={obszaryOtwarte}
+            disabled={!zbior}
+            onClick={() => (obszaryOtwarte ? setObszaryOtwarte(false) : otworzObszary())}
+          >
+            <svg viewBox="0 0 24 24" width="18" height="18" aria-hidden fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round">
+              <circle cx="10.5" cy="10.5" r="6.5" />
+              <path d="M15.5 15.5 21 21" />
+            </svg>
+          </button>
+          {obszar && (
+            <span className="filtr-obszaru">
+              <button className="filtr-obszaru-nazwa" onClick={() => setPokaz({ ...obszar.prostokat })}>
+                {obszar.nazwa}
+              </button>
+              <button className="filtr-obszaru-wylacz" aria-label={t.obszary.wylacz(obszar.nazwa)} onClick={() => setObszar(null)}>
+                ×
+              </button>
+            </span>
+          )}
+        </div>
       </div>
+      {obszaryOtwarte && obszary && (
+        <Panel zamknij={zamknij} elRef={panel}>
+          <Obszary obszary={obszary} wybrany={obszar} onWybierz={wybierzObszar} />
+        </Panel>
+      )}
       {info && (
         <Panel zamknij={zamknij} elRef={panel}>
           <h1 className="tytul">{t.tytul}</h1>
@@ -160,7 +222,13 @@ export function App() {
       )}
       {wybrany && szczegoly && !prowadzi && (
         // key: klik w inny punkt podmienia treść i wraca do podglądu.
-        <Panel key={wybranyIndeks} zamknij={zamknij} elRef={panel} rozwiniecie={<p className="gmina">{t.gmina(szczegoly.gmina)}</p>}>
+        <Panel key={wybranyIndeks} zamknij={zamknij} elRef={panel} rozwiniecie={
+          <p className="gmina">
+            {t.gmina(szczegoly.gmina)}
+            <br />
+            {t.obszary.powiatWoj(wybrany.powiat, wybrany.wojewodztwo)}
+          </p>
+        }>
           <h2 className="tytul">{szczegoly.adres}</h2>
           <p className="dostepnosc">
             <span className="kropka" style={{ background: KOLOR_DOSTEPNOSCI[wybrany.d] }} />

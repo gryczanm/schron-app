@@ -14,9 +14,14 @@ export type ZwartyZbior = {
   adres: string[];
   gmina: string[];
   d: Dostepnosc[];
+  wojewodztwa: string[]; // słownik województw
+  powiaty: [number, string][]; // słownik powiatów: [indeks województwa, nazwa]; ta sama nazwa bywa w dwóch województwach
+  p: number[]; // indeks powiatu punktu w słowniku powiatów
 };
 
-export type Punkt = { id: string; lat: number; lng: number; adres: string; gmina: string; d: Dostepnosc };
+export type Punkt = {
+  id: string; lat: number; lng: number; adres: string; gmina: string; powiat: string; wojewodztwo: string; d: Dostepnosc;
+};
 
 const DOSTEPNOSC_Z_CSV = new Map<string, Dostepnosc>([['Całodobowa', 0], ['Określone godziny', 1], ['Na żądanie', 2]]);
 
@@ -26,6 +31,8 @@ const KOLUMNY = {
   lng: 'Dlugosc geograficzna',
   adres: 'Adres',
   gmina: 'Gmina',
+  powiat: 'Powiat',
+  wojewodztwo: 'Wojewodztwo',
   d: 'Dostepnosc',
 } as const;
 
@@ -38,7 +45,14 @@ export function zbudujZbior(csv: string, stan: Date): ZwartyZbior {
     if (kol[klucz] < 0) throw new Error(`Brak kolumny „${nazwa}” w CSV PSP`);
   }
 
-  const zbior: ZwartyZbior = { stan: dzienWPolsce(stan), id: [], lat: [], lng: [], adres: [], gmina: [], d: [] };
+  const zbior: ZwartyZbior = {
+    stan: dzienWPolsce(stan), id: [], lat: [], lng: [], adres: [], gmina: [], d: [], wojewodztwa: [], powiaty: [], p: [],
+  };
+  const slownik = (lista: string[], wartosc: string) => {
+    const i = lista.indexOf(wartosc);
+    return i >= 0 ? i : lista.push(wartosc) - 1;
+  };
+  const powiaty = new Map<string, number>();
   wiersze.forEach((w, i) => {
     const d = DOSTEPNOSC_Z_CSV.get(w[kol.d]);
     // Wiersz liczony jak w pliku: nagłówek to wiersz 1.
@@ -55,14 +69,23 @@ export function zbudujZbior(csv: string, stan: Date): ZwartyZbior {
     zbior.adres.push(w[kol.adres]);
     zbior.gmina.push(w[kol.gmina]);
     zbior.d.push(d);
+    const woj = slownik(zbior.wojewodztwa, w[kol.wojewodztwo]);
+    const klucz = `${woj}|${w[kol.powiat]}`;
+    let p = powiaty.get(klucz);
+    if (p === undefined) powiaty.set(klucz, (p = zbior.powiaty.push([woj, w[kol.powiat]]) - 1));
+    zbior.p.push(p);
   });
   return zbior;
 }
 
 export function odczytajZbior(zbior: ZwartyZbior) {
-  const punkty: Punkt[] = zbior.id.map((id, i) => ({
-    id, lat: zbior.lat[i], lng: zbior.lng[i], adres: zbior.adres[i], gmina: zbior.gmina[i], d: zbior.d[i],
-  }));
+  const punkty: Punkt[] = zbior.id.map((id, i) => {
+    const [w, powiat] = zbior.powiaty[zbior.p[i]];
+    return {
+      id, lat: zbior.lat[i], lng: zbior.lng[i], adres: zbior.adres[i], gmina: zbior.gmina[i],
+      powiat, wojewodztwo: zbior.wojewodztwa[w], d: zbior.d[i],
+    };
+  });
   const [rok, miesiac, dzien] = zbior.stan.split('-');
   const stopka = [t.stopka.dane(`${dzien}.${miesiac}.${rok}`), t.stopka.zastrzezenie];
   // i to indeks w punktach: po kliknięciu w kropkę UI odnajduje po nim punkt schronienia.

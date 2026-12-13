@@ -34,11 +34,12 @@ type Wlasciwosci = {
   onWskaz?: (miejsce: [number, number]) => void; // tryb wskazywania pozycji: każdy klik w mapę podaje miejsce
   centrujWybrany: boolean; // false podczas Prowadzenia, bo wtedy kamerą steruje Prowadzenie
   onWidok: (widok: Prostokat) => void; // od razu po utworzeniu mapy i po każdym zakończonym ruchu
+  pokaz?: Prostokat | null; // obszar do pokazania; nowy obiekt przybliża mapę, także do tego samego obszaru
   panel: RefObject<HTMLElement>; // część ekranu zasłonięta przez panel
   children?: ReactNode; // dodatkowe warstwy mapy (Prowadzenie)
 };
 
-export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centrujWybrany, onWidok, panel, children }: Wlasciwosci) {
+export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centrujWybrany, onWidok, pokaz, panel, children }: Wlasciwosci) {
   const mapa = useRef<MapRef>(null);
   const zwinieta = useRef(false);
   const [nadObiektem, setNadObiektem] = useState(false);
@@ -59,6 +60,21 @@ export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centruj
     else if (ramka) offset = [0, -(mapaRamka.bottom - ramka.top) / 2]; // panel dolny
     m.easeTo({ center: [wybrany.lng, wybrany.lat], offset });
   }, [wybrany, panel]);
+
+  // Obszar (#71) mieści się w części mapy, której nie zasłaniają panel, legenda i przyciski mapy.
+  // cameraForBounds + easeTo, nie fitBounds z padding: padding zostałby w mapie, jak przy centrowaniu wyżej.
+  useEffect(() => {
+    const m = mapa.current;
+    if (!m || !pokaz) return;
+    const granice: [[number, number], [number, number]] = [[pokaz.zachod, pokaz.poludnie], [pokaz.wschod, pokaz.polnoc]];
+    const ramka = panel.current?.getBoundingClientRect();
+    const mapaRamka = m.getContainer().getBoundingClientRect();
+    const padding = { top: 130, bottom: 30, left: 30, right: 60 };
+    if (ramka && ramka.top <= mapaRamka.top) padding.left += ramka.right - mapaRamka.left; // panel boczny
+    else if (ramka) padding.bottom += mapaRamka.bottom - ramka.top; // panel dolny
+    const kamera = m.cameraForBounds(granice, { padding, maxZoom: 15 }) ?? m.cameraForBounds(granice, { maxZoom: 15 });
+    if (kamera) m.easeTo({ center: kamera.center, zoom: kamera.zoom });
+  }, [pokaz, panel]);
 
   // Zwinięta atrybucja MapLibre 4.7 rozwija się sama, gdy styl dostarczy pierwsze atrybucje.
   // Zwijamy ją raz, gdy kontrolka dostanie klasę maplibregl-compact; potem rozwija się tylko po dotknięciu ⓘ.

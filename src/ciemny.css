@@ -75,6 +75,36 @@
     border-color: #e2e8f0;
   }
 
+  /* Panel „Obszary” (#71) */
+  .szukaj {
+    border-color: #475569;
+  }
+  .szukaj:focus {
+    border-color: #93c5fd;
+  }
+  .sciezka {
+    color: #94a3b8;
+  }
+  .sciezka button {
+    color: #93c5fd;
+  }
+  .sciezka button[aria-current] {
+    color: #e2e8f0;
+  }
+  .obszar {
+    border-bottom-color: #334155;
+  }
+  .obszar:hover {
+    background: #273449;
+  }
+  .obszar[aria-current] {
+    background: #172554;
+    box-shadow: inset 3px 0 #93c5fd;
+  }
+  .obszar-nazwa small {
+    color: #94a3b8;
+  }
+
   /* Panel „i” i panel punktu */
   .panel {
     background: #1e293b;
@@ -82,6 +112,9 @@
   .panel-boczny,
   .panel-dolny {
     box-shadow: 0 0 20px rgba(0, 0, 0, 0.5);
+  }
+  .panel-boczny {
+    border-top-color: #1e293b;
   }
   .uchwyt-pasek {
     background: #475569;
