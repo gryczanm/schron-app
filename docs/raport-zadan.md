@@ -489,17 +489,19 @@ brak screenów
 </td>
 <td>Damian Przedlacki</td>
 <td>
-Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/54">#54</a> (otwarty, czeka na merge), komentarz „Po wykonaniu” w issue
+Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/54">#54</a>, komentarz „Po wykonaniu” w issue
 </td>
 <td>
 <b>29.11.2026, 12:34</b> – założenie zadania i PR-a<br>
-<b>nie zmergowane</b> do 13.12.2026
+<b>13.12.2026, 08:12</b> – squash merge PR-a
 </td>
 <td>
-<a href="https://github.com/gryczanm/schron-app/commit/571f5be">571f5be</a> (screeny, gałąź <code>feat/skala-mapy</code>)
+<a href="https://github.com/gryczanm/schron-app/commit/a426499">a426499</a> (squash merge PR #54)
 </td>
 <td>
-Screeny „przed” i „po” w komentarzu do issue (<code>docs/screeny/sprint-29-11-13-12/</code> na gałęzi)
+<a href="screeny/sprint-29-11-13-12/skala-mapy-przed.png">Screen „przed”</a><br>
+<a href="screeny/sprint-29-11-13-12/skala-mapy-po.png">Screen „po”</a><br>
+<a href="screeny/sprint-29-11-13-12/skala-mapy-po-stopy.png">Screen „po”: stopy</a>
 </td>
 </tr>
 
@@ -652,15 +654,14 @@ brak
 
 | | Liczba | Zadania |
 |---|---|---|
-| Zamknięte | 9 | #51, #52, #62, #63, #64, #65, #66, #67, #68 |
-| Otwarte w sprincie | 1 | #53 (PR #54 czeka na merge od 29.11.2026) |
-| Epik | otwarty | #61: wszystkie jego zadania są zamknięte, można go zamknąć |
+| Zamknięte | 10 | #51, #52, #53, #62, #63, #64, #65, #66, #67, #68 |
+| Epik | zamknięty | #61, 13.12.2026 |
 | Bez wykonawcy, na kolejny sprint | 6 | #55 (błąd atrybucji mapy), #56, #57, #58, #59, #60 |
 
 | Wykonawca | Zadania | Commity na <code>main</code> |
 |---|---|---|
 | marcelplona | #51, #52, #62, #68 | c26476c, a8b9951, 9f96170 |
-| Damian Przedlacki | #53, #67 | a312cfb (#53 na gałęzi, niezmergowane) |
+| Damian Przedlacki | #53, #67 | a312cfb, a426499 (PR #54) |
 | Filip Moczydłowski | #65 | 9a26a6f |
 | Mateusz Gryczan | #66 | 95cadaa |
 | Norbert Niemyjski | #64 | 697a123 |
@@ -670,4 +671,5 @@ brak
 - **#63 (Katarzyna Milewska):** do 13.12.2026 nie było commita. Dodatek <code>src/dodatki/street-view.tsx</code> dodał za nią marcelplona w <code>45352da</code>, według opisu zadania. Zadanie zamknęło się z commitem.
 - **#64 (Norbert Niemyjski):** plik <code>moja-pozycja.tsx</code> trafił do katalogu głównego repo zamiast do <code>src/dodatki/</code>, więc aplikacja go nie wczytywała, mimo że zadanie było zamknięte. Przeniesiony bez zmian treści w <code>b448611</code>.
 - **Brak komentarza „Po wykonaniu” ze screenem:** #63, #64, #65, #66. Do uzupełnienia przez wykonawców.
-- Po każdym commicie <code>npm test</code> (72 testy) i <code>npm run build</code> przechodzą.
+- **#53 (Damian Przedlacki):** PR #54 czekał na merge od 29.11.2026. Przed scaleniem sprawdzony z aktualnym <code>main</code> (z językiem kaszubskim i dodatkami): bez konfliktów, 77 testów i build przechodzą. Scalony przez „Squash and merge” 13.12.2026, potem zamknięte #53 i epik #61.
+- Po każdym commicie <code>npm test</code> (77 testów po scaleniu #54) i <code>npm run build</code> przechodzą.
