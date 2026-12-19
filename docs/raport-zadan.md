@@ -846,25 +846,30 @@ testy: <code>rozmiar-tekstu.test.ts</code>, <code>ocena.test.ts</code>
 <td>
 <a href="https://github.com/gryczanm/schron-app/issues/89">#89</a> <b>Samoloty na żywo: maszyny z krajów sąsiednich w zakładce Zasięgi</b>
 <ul>
-<li>ADR-0004: dane z adsb.fi przez mały pośrednik, wyjątek od ADR-0002, warstwa wyłączona domyślnie</li>
+<li>ADR-0004: dane z adsb.lol przez mały pośrednik, wyjątek od ADR-0002, warstwa wyłączona domyślnie</li>
 <li><code>src/dane/loty.ts</code>: kraj rejestracji z adresu ICAO, odczyt danych, ruch między odczytami (20 testów)</li>
 <li><code>src/Loty.tsx</code>: sylwetki na mapie, lista i panel samolotu ze wszystkimi nadawanymi parametrami, teksty PL/EN/DE</li>
-<li><code>posrednik/loty.js</code>: pośrednik dla Cloudflare Workers (4 testy)</li>
+<li><code>posrednik/loty.js</code>: pośrednik na Cloudflare Workers (6 testów)</li>
+<li>PR #90: adsb.lol zamiast adsb.fi, które odrzuca zapytania z serwerów Cloudflare</li>
 </ul>
 </td>
 <td>Mateusz Gryczan</td>
 <td>
-Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/88">#88</a> ze screenami
+Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/88">#88</a> ze screenami, PR <a href="https://github.com/gryczanm/schron-app/pull/90">#90</a> z poprawką źródła
 </td>
 <td>
-<b>19.12.2026, 20:10</b> – otwarcie PR-a<br>
-<b>19.12.2026, 20:11</b> – merge PR-a<br>
+<b>19.12.2026, 20:10</b> – otwarcie PR-a #88<br>
+<b>19.12.2026, 20:11</b> – merge PR-a #88<br>
 <b>19.12.2026, 20:16</b> – założenie zadania (po scaleniu)<br>
-w toku: wdrożenie pośrednika
+<b>19.12.2026, 20:30</b> – otwarcie PR-a #90<br>
+<b>19.12.2026, 20:34</b> – merge PR-a #90<br>
+<b>19.12.2026, 20:48</b> – zamknięcie zadania
 </td>
 <td>
 <a href="https://github.com/gryczanm/schron-app/commit/586b74b">586b74b</a><br>
-<a href="https://github.com/gryczanm/schron-app/commit/7e35128">7e35128</a> (merge PR #88)
+<a href="https://github.com/gryczanm/schron-app/commit/7e35128">7e35128</a> (merge PR #88)<br>
+<a href="https://github.com/gryczanm/schron-app/commit/7e7cba4">7e7cba4</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/70bdb93">70bdb93</a> (merge PR #90)
 </td>
 <td>
 <a href="adr/0004-samoloty-na-zywo-przez-posrednika.md">ADR-0004</a><br>
@@ -884,19 +889,21 @@ w toku: wdrożenie pośrednika
 
 | | Liczba | Zadania |
 |---|---|---|
-| Zamknięte | 6 | #76, #77, #78, #79, #86, #87 |
-| W toku | 1 | #89 (kod scalony, czeka na wdrożenie pośrednika) |
-| Do zrobienia | 6 | #80, #81 (Damian Przedlacki), #82, #83 (Norbert Niemyjski), #84, #85 (Filip Moczydłowski) |
+| Zamknięte | 9 | #76, #77, #78, #79, #82, #83, #86, #87, #89 |
+| Do zrobienia | 4 | #80, #81 (Damian Przedlacki), #84, #85 (Filip Moczydłowski) |
 | Epik | otwarty | #75 |
+
+Zadania #82 i #83 są zamknięte, ale nie ma ich jeszcze na stronie: pliki trafiły do głównego folderu zamiast do <code>src/dodatki/</code> i publikacja po commicie 2ecf879 się nie udała.
 
 | Wykonawca | Zadania | Commity na <code>main</code> |
 |---|---|---|
 | Katarzyna Milewska | #76, #77 | bd30ccb |
 | marcelplona | #78, #79 | cd08506 |
-| Mateusz Gryczan | #86, #87, #89 | 5be4ae7, 586b74b (PR #88, merge 7e35128) |
+| Norbert Niemyjski | #82, #83 | 2ecf879 |
+| Mateusz Gryczan | #86, #87, #89 | 5be4ae7, 586b74b (PR #88, merge 7e35128), 7e7cba4 (PR #90, merge 70bdb93) |
 
 **Przebieg:**
-- **#89 (Mateusz Gryczan):** warstwa „Samoloty na żywo” na dole panelu „Zasięgi broni”. Pokazuje maszyny w locie zarejestrowane w krajach sąsiednich, w promieniu ok. 460 km od środka Polski, i odświeża je co 10 s. Kliknięcie samolotu na mapie albo liście otwiera wszystkie parametry, które nadaje. Stałe zastrzeżenie mówi, że to nie ostrzeżenie, a puste niebo na mapie nie oznacza bezpieczeństwa. Przechodzi 198 testów i <code>npm run build</code>. Sprawdzone ręcznie lokalnie na prawdziwych danych, w rozmiarze telefonu i na komputerze w ciemnym motywie. **Na GitHub Pages warstwy jeszcze nie widać:** trzeba wdrożyć pośrednika na Cloudflare i ustawić zmienną <code>LOTY_URL</code>, dlatego zadanie zostaje otwarte.
+- **#89 (Mateusz Gryczan):** warstwa „Samoloty na żywo” na dole panelu „Zasięgi broni”. Pokazuje maszyny w locie zarejestrowane w krajach sąsiednich, w promieniu ok. 460 km od środka Polski, z nowymi danymi co 30 s. Kliknięcie samolotu na mapie albo liście otwiera wszystkie parametry, które nadaje. Stałe zastrzeżenie mówi, że to nie ostrzeżenie, a puste niebo na mapie nie oznacza bezpieczeństwa. Przechodzi 200 testów i <code>npm run build</code>. Sprawdzone ręcznie lokalnie na prawdziwych danych, w rozmiarze telefonu i na komputerze w ciemnym motywie. Po wdrożeniu pośrednika na Cloudflare okazało się, że adsb.fi odrzuca jego zapytania, więc PR #90 zmienił źródło na adsb.lol. Warstwa działa na GitHub Pages, sprawdzone 19.12.2026. Limit źródła to 500 zapytań na dobę bez klucza. Po jego wyczerpaniu zamiast samolotów widać komunikat.
 
 <table>
 <tr><th>Po: lista</th><th>Po: samolot</th><th>Po: mapa</th></tr>
