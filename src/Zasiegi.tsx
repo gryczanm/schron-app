@@ -1,5 +1,6 @@
 // Panel „Zasięgi broni” (#73, ADR-0003): materiał edukacyjny, wyłączony domyślnie.
 // Zastrzeżenie stoi na górze, a każdy system ma swój przełącznik, liczbę punktów w zasięgu i źródło.
+import type { ReactNode } from 'react';
 import { SYSTEMY, type IdSystemu, type WZasiegu } from './dane/zasiegi.ts';
 import { liczba, t } from './teksty.ts';
 
@@ -8,9 +9,10 @@ type Wlasciwosci = {
   przelacz: (id: IdSystemu) => void;
   wylacz: () => void;
   wZasiegu: WZasiegu | null; // null, dopóki trwa liczenie
+  children?: ReactNode; // sekcja z samolotami na żywo (ADR-0004)
 };
 
-export function Zasiegi({ wlaczone, przelacz, wylacz, wZasiegu }: Wlasciwosci) {
+export function Zasiegi({ wlaczone, przelacz, wylacz, wZasiegu, children }: Wlasciwosci) {
   return (
     <>
       <h2 className="tytul">{t.zasiegi.tytul}</h2>
@@ -48,6 +50,7 @@ export function Zasiegi({ wlaczone, przelacz, wylacz, wZasiegu }: Wlasciwosci) {
         </div>
       )}
       <p className="stopka">{t.zasiegi.granice}</p>
+      {children}
     </>
   );
 }

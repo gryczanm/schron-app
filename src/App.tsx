@@ -4,6 +4,7 @@
 // Bez #mapa w adresie aplikacja pokazuje stronę główną.
 import { Component, useEffect, useMemo, useRef, useState, type ComponentType, type ReactNode } from 'react';
 import { nalezy, zbudujObszary, type Obszar } from './dane/obszary.ts';
+import type { Samolot } from './dane/loty.ts';
 import { policzWZasiegu, SYSTEMY, type Granice, type IdSystemu, type LiniaZasiegu, type WZasiegu } from './dane/zasiegi.ts';
 import {
   DOSTEPNOSCI, KOLOR_DOSTEPNOSCI, odczytajZbior, policzWWidoku, przefiltruj, szczegolyPunktu,
@@ -11,6 +12,7 @@ import {
 } from './dane/zbior.ts';
 import { PrzyciskLatarki } from './Latarka.tsx';
 import { Legenda } from './Legenda.tsx';
+import { LOTY_DOSTEPNE, SamolotyNaMapie, SekcjaLotow, SzczegolySamolotu, useLoty } from './Loty.tsx';
 import { Mapa } from './Mapa.tsx';
 import { Obszary } from './Obszary.tsx';
 import { Zasiegi } from './Zasiegi.tsx';
@@ -59,22 +61,37 @@ export function App() {
   const [zasiegiWlaczone, setZasiegiWlaczone] = useState<ReadonlySet<IdSystemu>>(() => new Set());
   const [daneZasiegow, setDaneZasiegow] = useState<DaneZasiegow | null>(null);
   const [wZasiegu, setWZasiegu] = useState<WZasiegu | null>(null);
+  // Samoloty na żywo (ADR-0004): wyłączone domyślnie, wybrany samolot trzymamy po adresie ICAO.
+  const [lotyWlaczone, setLotyWlaczone] = useState(false);
+  const [samolot, setSamolot] = useState<string | null>(null);
   const panel = useRef<HTMLElement>(null);
   const wybrany = (zbior && wybranyIndeks != null && zbior.punkty[wybranyIndeks]) || null;
   const prowadzenie = useProwadzenie(wybrany);
   const prowadzi = prowadzenie.aktywne && wybrany != null;
+  // Podczas Prowadzenia i na stronie głównej samolotów nie ma, więc nie pytamy też o dane.
+  const loty = useLoty(lotyWlaczone && naMapie && !prowadzi);
 
-  // Panele wykluczają się: naraz widać najwyżej jeden z „i”, Obszarów, Zasięgów i punktu schronienia.
+  // Panele wykluczają się: naraz widać najwyżej jeden z „i”, Obszarów, Zasięgów, samolotu i punktu schronienia.
   const zamknijPanele = () => {
     setInfo(false);
     setObszaryOtwarte(false);
     setZasiegiOtwarte(false);
+    setSamolot(null);
     setWybranyIndeks(null);
   };
   const zamknij = zamknijPanele;
   const wybierz = (i: number) => {
     zamknijPanele();
     setWybranyIndeks(i);
+  };
+  const wybierzSamolot = (hex: string) => {
+    zamknijPanele();
+    setSamolot(hex);
+  };
+  // Z listy mapa przenosi się do samolotu; klik w samolot na mapie jej nie rusza.
+  const pokazSamolot = ({ hex, lng, lat }: Samolot) => {
+    wybierzSamolot(hex);
+    setPokaz({ zachod: lng - 1, wschod: lng + 1, poludnie: lat - 0.6, polnoc: lat + 0.6 });
   };
   const otworzObszary = () => {
     if (!zbior) return;
@@ -86,7 +103,8 @@ export function App() {
   const otworzZasiegi = () => {
     zamknijPanele();
     setZasiegiOtwarte(true);
-    if (zasiegiWlaczone.size === 0) setZasiegiWlaczone(new Set(SYSTEMY.map((s) => s.id)));
+    // Z włączonymi samolotami powrót do panelu nie przywraca zasięgów, które użytkownik sam wyłączył.
+    if (zasiegiWlaczone.size === 0 && !lotyWlaczone) setZasiegiWlaczone(new Set(SYSTEMY.map((s) => s.id)));
     if (!daneZasiegow) void import('./dane/zasiegi.json').then((m) => setDaneZasiegow(m.default as unknown as DaneZasiegow));
   };
   const przelaczZasieg = (id: IdSystemu) => {
@@ -172,6 +190,7 @@ export function App() {
         geojson={geojson}
         wybrany={wybrany}
         onWybierz={wybierz}
+        onSamolot={wybierzSamolot}
         // Podczas Prowadzenia klik w puste miejsce mapy niczego nie zamyka: kończy je tylko × albo Escape.
         onKlikMapy={prowadzi ? () => {} : zamknij}
         onWskaz={prowadzi && prowadzenie.wskazywanie ? prowadzenie.wskaz : undefined}
@@ -181,6 +200,7 @@ export function App() {
         zasiegi={liniaZasiegow}
         panel={panel}
       >
+        {lotyWlaczone && !prowadzi && <SamolotyNaMapie samoloty={loty.samoloty} wybrany={samolot} />}
         {prowadzi && <ProwadzenieNaMapie cel={wybrany} p={prowadzenie} />}
       </Mapa>
       {prowadzi && (
@@ -247,6 +267,20 @@ export function App() {
               </button>
             </span>
           )}
+          {lotyWlaczone && !zasiegiOtwarte && (
+            <span className="filtr-obszaru filtr-lotow">
+              <button className="filtr-obszaru-nazwa" onClick={otworzZasiegi}>
+                {t.loty.etykieta(loty.samoloty.length)}
+              </button>
+              <button
+                className="filtr-obszaru-wylacz"
+                aria-label={t.loty.wylacz}
+                onClick={() => (setLotyWlaczone(false), setSamolot(null))}
+              >
+                ×
+              </button>
+            </span>
+          )}
         </div>
       </div>
       {zasiegiOtwarte && (
@@ -256,7 +290,21 @@ export function App() {
             przelacz={przelaczZasieg}
             wylacz={() => setZasiegiWlaczone(new Set())}
             wZasiegu={wZasiegu}
-          />
+          >
+            {LOTY_DOSTEPNE && (
+              <SekcjaLotow
+                wlaczone={lotyWlaczone}
+                przelacz={() => setLotyWlaczone(!lotyWlaczone)}
+                stan={loty}
+                onWybierz={pokazSamolot}
+              />
+            )}
+          </Zasiegi>
+        </Panel>
+      )}
+      {samolot && !prowadzi && (
+        <Panel key={samolot} zamknij={zamknij} elRef={panel}>
+          <SzczegolySamolotu samolot={loty.samoloty.find((s) => s.hex === samolot) ?? null} wroc={otworzZasiegi} />
         </Panel>
       )}
       {obszaryOtwarte && obszary && (

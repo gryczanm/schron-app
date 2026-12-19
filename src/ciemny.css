@@ -90,6 +90,21 @@
     color: #93c5fd;
   }
 
+  /* Samoloty na żywo (ADR-0004) */
+  .loty,
+  .loty-lista button,
+  .loty-pola div {
+    border-color: #334155;
+  }
+  .loty-ikona {
+    color: #7dd3fc;
+  }
+  .loty-lista small,
+  .loty-grupa,
+  .loty-pola dt {
+    color: #94a3b8;
+  }
+
   /* Panel „Obszary” (#71) */
   .szukaj {
     border-color: #475569;
