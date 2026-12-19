@@ -1,4 +1,4 @@
-// Samoloty na żywo (ADR-0004): odczyt danych adsb.fi i wybór maszyn zarejestrowanych w krajach sąsiednich.
+// Samoloty na żywo (ADR-0004): odczyt danych adsb.lol i wybór maszyn zarejestrowanych w krajach sąsiednich.
 // Same obliczenia, bez UI i bez sieci.
 
 // Kraj rejestracji wynika z adresu ICAO: każde państwo ma własny blok 24-bitowych adresów (ICAO, Annex 10).
@@ -61,7 +61,7 @@ const NAJSTARSZA_POZYCJA = 60; // s: starszej pozycji nie pokazujemy
 const liczbaZ = (x: unknown) => (typeof x === 'number' && Number.isFinite(x) ? x : undefined);
 const tekstZ = (x: unknown) => (typeof x === 'string' && x.trim() ? x.trim() : undefined);
 
-// Z odpowiedzi adsb.fi zostają maszyny z krajów sąsiednich, które lecą. Na ziemi i pojazdy lotniskowe odpadają.
+// Z odpowiedzi adsb.lol zostają maszyny z krajów sąsiednich, które lecą. Na ziemi i pojazdy lotniskowe odpadają.
 export function odczytajLoty(dane: unknown, odebrano: number): Samolot[] {
   const lista = (dane as { ac?: unknown } | null)?.ac;
   if (!Array.isArray(lista)) throw new Error('Nieznany format danych o lotach');
@@ -91,7 +91,7 @@ export function odczytajLoty(dane: unknown, odebrano: number): Samolot[] {
   });
 }
 
-const NAJDLUZSZE_PRZESUNIECIE = 30; // s: dalej samolot mógł już skręcić, więc stoi w miejscu
+const NAJDLUZSZE_PRZESUNIECIE = 60; // s: dalej samolot mógł już skręcić, więc stoi w miejscu
 const KM_NA_WEZEL = 1.852;
 const KM_NA_STOPIEN = 111.2;
 

@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { kmh, krajZAdresu, metry, miejsceWChwili, ms, odczytajLoty, policzKraje, type Samolot } from './loty.ts';
 
 const TERAZ = 1_000_000;
-// Skrócony rekord adsb.fi.
+// Skrócony rekord adsb.lol.
 const rekord = (zmiany: Record<string, unknown> = {}) => ({
   hex: '3c6664', type: 'adsb_icao', flight: 'DLH6AL  ', r: 'D-AISD', t: 'A321', desc: 'AIRBUS A-321', alt_baro: 33975,
   gs: 450, track: 90, squawk: '1000', emergency: 'none', category: 'A3', lat: 52, lon: 19, seen_pos: 2, ...zmiany,
@@ -75,9 +75,9 @@ describe('ruch między odczytami', () => {
     expect((lat - 52) * 111.2).toBeCloseTo(1.852, 3);
   });
 
-  it('po 30 s bez nowej pozycji stoi w miejscu', () => {
+  it('po 60 s bez nowej pozycji stoi w miejscu', () => {
     const s = samolot();
-    expect(miejsceWChwili(s, TERAZ + 60_000)).toEqual(miejsceWChwili(s, TERAZ + 30_000));
+    expect(miejsceWChwili(s, TERAZ + 120_000)).toEqual(miejsceWChwili(s, TERAZ + 60_000));
   });
 
   it('bez prędkości albo kursu zostaje w ostatnim miejscu', () => {

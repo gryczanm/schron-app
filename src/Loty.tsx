@@ -10,9 +10,9 @@ import { liczba, t } from './teksty.ts';
 const ADRES: string = import.meta.env.VITE_LOTY_URL || (import.meta.env.DEV ? `${import.meta.env.BASE_URL}loty` : '');
 export const LOTY_DOSTEPNE = ADRES !== '';
 
-const ODSTEP = 10_000; // ms między odczytami
+const ODSTEP = 15_000; // ms między odczytami; pośrednik ma nowe dane co 30 s
 const NAJDLUZSZY_ODSTEP = 60_000; // po kolejnych błędach pytamy coraz rzadziej
-const WAZNOSC = 60_000; // ms: starszych pozycji nie pokazujemy, gdy źródło milczy
+const WAZNOSC = 90_000; // ms: starszych pozycji nie pokazujemy, gdy źródło milczy
 
 export type StanLotow = { samoloty: Samolot[]; odebrano: number | null; blad: boolean };
 const PUSTY: StanLotow = { samoloty: [], odebrano: null, blad: false };
@@ -32,7 +32,8 @@ export function useLoty(wlaczone: boolean): StanLotow {
       try {
         const odp = await fetch(ADRES, { signal: AbortSignal.timeout(9000) });
         if (!odp.ok) throw new Error(`HTTP ${odp.status}`);
-        const odebrano = Date.now();
+        // X-Wiek: ile sekund dane czekały w pośredniku.
+        const odebrano = Date.now() - (Number(odp.headers.get('X-Wiek')) || 0) * 1000;
         const samoloty = odczytajLoty(await odp.json(), odebrano);
         odstep = ODSTEP;
         if (!koniec) setStan({ samoloty, odebrano, blad: false });
@@ -181,8 +182,12 @@ export function SekcjaLotow({ wlaczone, przelacz, stan, onWybierz }: Wlasciwosci
           )}
           <p className="stopka">
             {t.loty.dane}{' '}
-            <a href="https://adsb.fi" target="_blank" rel="noopener noreferrer">
-              adsb.fi
+            <a href="https://www.adsb.lol" target="_blank" rel="noopener noreferrer">
+              adsb.lol
+            </a>
+            ,{' '}
+            <a href="https://opendatacommons.org/licenses/odbl/1-0/" target="_blank" rel="noopener noreferrer">
+              ODbL 1.0
             </a>
             {odebrano !== null && ` · ${t.loty.odczyt(godzina(odebrano))}`}
           </p>
