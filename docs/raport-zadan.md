@@ -822,6 +822,30 @@ testy: <code>ulubione.test.ts</code>, <code>duzy-adres.test.ts</code>
 
 <tr>
 <td>
+<a href="https://github.com/gryczanm/schron-app/issues/82">#82</a> <b>Przycisk „Sygnał SOS” w panelu „i”</b><br>
+<a href="https://github.com/gryczanm/schron-app/issues/83">#83</a> <b>Stan baterii w panelu „i”</b>
+</td>
+<td>Norbert Niemyjski</td>
+<td>
+Zadania na GitHubie, commit bezpośrednio na <code>main</code> („closes #82, closes #83”)
+</td>
+<td>
+<b>19.12.2026, 18:42</b> – założenie zadań<br>
+<b>19.12.2026, 20:47</b> – commit na <code>main</code>, zadania zamknięte automatycznie<br>
+<b>19.12.2026, 20:50</b> – przeniesienie plików do <code>src/dodatki/</code>, po którym publikacja się udała
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/2ecf879">2ecf879</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/d087163">d087163</a> (przeniesienie plików)
+</td>
+<td>
+brak screenów<br>
+testy: <code>sos.test.ts</code>, <code>bateria.test.ts</code>
+</td>
+</tr>
+
+<tr>
+<td>
 <a href="https://github.com/gryczanm/schron-app/issues/86">#86</a> <b>Rozmiar tekstu: przyciski „A−” i „A+” w panelu „i”</b><br>
 <a href="https://github.com/gryczanm/schron-app/issues/87">#87</a> <b>Moja ocena punktu schronienia: 5 gwiazdek w panelu punktu</b>
 </td>
@@ -893,13 +917,11 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/88"
 | Do zrobienia | 4 | #80, #81 (Damian Przedlacki), #84, #85 (Filip Moczydłowski) |
 | Epik | otwarty | #75 |
 
-Zadania #82 i #83 są zamknięte, ale nie ma ich jeszcze na stronie: pliki trafiły do głównego folderu zamiast do <code>src/dodatki/</code> i publikacja po commicie 2ecf879 się nie udała.
-
 | Wykonawca | Zadania | Commity na <code>main</code> |
 |---|---|---|
 | Katarzyna Milewska | #76, #77 | bd30ccb |
 | marcelplona | #78, #79 | cd08506 |
-| Norbert Niemyjski | #82, #83 | 2ecf879 |
+| Norbert Niemyjski | #82, #83 | 2ecf879 (przeniesienie plików: d087163, Mateusz Gryczan) |
 | Mateusz Gryczan | #86, #87, #89 | 5be4ae7, 586b74b (PR #88, merge 7e35128), 7e7cba4 (PR #90, merge 70bdb93) |
 
 **Przebieg:**
