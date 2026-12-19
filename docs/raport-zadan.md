@@ -1,6 +1,6 @@
 # Raport wykonania zadań
 
-Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, terminy, commity, dokumentacja i testy. Daty pochodzą z GitHuba (założenie zadania i merge do `main`). Stan na 13.12.2026, po sprincie 29.11–13.12.2026 i wdrożeniu na GitHub Pages.
+Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, terminy, commity, dokumentacja i testy. Daty pochodzą z GitHuba (założenie zadania i merge do `main`). Stan na 19.12.2026, w trakcie sprintu od 13.12.2026.
 
 ## Zespół
 
@@ -755,4 +755,156 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/74"
 </tr>
 <tr><th colspan="3">Po: komputer, ciemny motyw</th></tr>
 <tr><td colspan="3"><img src="screeny/sprint-29-11-13-12/zasiegi-komputer-ciemny-po.jpg" width="600"></td></tr>
+</table>
+
+## Sprint od 13.12.2026
+
+Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/75">#75</a> <b>Dodatki 2: nowe funkcje w panelach</b>. Dwanaście dodatków, po dwa na osobę, każdy w osobnym pliku w <code>src/dodatki/</code> z testami obok. Poza epikiem jest warstwa „Samoloty na żywo” (#89), która rozwija Zasięgi (#73).
+
+Sprint trwa, terminu końca jeszcze nie ustalono. Aplikacja: <a href="https://gryczanm.github.io/schron-app/">gryczanm.github.io/schron-app</a>.
+
+<table>
+<thead>
+<tr>
+<th>Wykonanie zadań</th>
+<th>Wykonawca</th>
+<th>Raportowanie wykonania zadań</th>
+<th>Terminy</th>
+<th>Ładowanie wyników pracy do repozytorium</th>
+<th>Dokumentacja</th>
+</tr>
+</thead>
+<tbody>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/76">#76</a> <b>Lista „Plecak ewakuacyjny” w panelu „i”</b><br>
+<a href="https://github.com/gryczanm/schron-app/issues/77">#77</a> <b>Przycisk „Losowa porada” w panelu „i”</b>
+</td>
+<td>Katarzyna Milewska</td>
+<td>
+Zadania na GitHubie, commit bezpośrednio na <code>main</code> („closes #76, closes #77”)
+</td>
+<td>
+<b>19.12.2026, 18:40</b> – założenie zadań<br>
+<b>19.12.2026, 19:00</b> – commit na <code>main</code>, zadania zamknięte automatycznie
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/bd30ccb">bd30ccb</a>
+</td>
+<td>
+brak screenów<br>
+testy: <code>plecak.test.ts</code>, <code>losowa-porada.test.ts</code>
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/78">#78</a> <b>Ulubione punkty schronienia: gwiazdka i lista</b><br>
+<a href="https://github.com/gryczanm/schron-app/issues/79">#79</a> <b>Przycisk „Powiększ adres” w panelu punktu</b>
+</td>
+<td>marcelplona</td>
+<td>
+Zadania na GitHubie, commit bezpośrednio na <code>main</code> („closes #78, closes #79”)
+</td>
+<td>
+<b>19.12.2026, 18:41</b> – założenie zadań<br>
+<b>19.12.2026, 19:08</b> – commit na <code>main</code>, zadania zamknięte automatycznie
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/cd08506">cd08506</a>
+</td>
+<td>
+brak screenów<br>
+testy: <code>ulubione.test.ts</code>, <code>duzy-adres.test.ts</code>
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/86">#86</a> <b>Rozmiar tekstu: przyciski „A−” i „A+” w panelu „i”</b><br>
+<a href="https://github.com/gryczanm/schron-app/issues/87">#87</a> <b>Moja ocena punktu schronienia: 5 gwiazdek w panelu punktu</b>
+</td>
+<td>Mateusz Gryczan</td>
+<td>
+Zadania na GitHubie, commit bezpośrednio na <code>main</code> („closes #86, closes #87”)
+</td>
+<td>
+<b>19.12.2026, 18:43</b> – założenie zadań<br>
+<b>19.12.2026, 19:55</b> – commit na <code>main</code>, zadania zamknięte automatycznie
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/5be4ae7">5be4ae7</a>
+</td>
+<td>
+brak screenów<br>
+testy: <code>rozmiar-tekstu.test.ts</code>, <code>ocena.test.ts</code>
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/89">#89</a> <b>Samoloty na żywo: maszyny z krajów sąsiednich w zakładce Zasięgi</b>
+<ul>
+<li>ADR-0004: dane z adsb.fi przez mały pośrednik, wyjątek od ADR-0002, warstwa wyłączona domyślnie</li>
+<li><code>src/dane/loty.ts</code>: kraj rejestracji z adresu ICAO, odczyt danych, ruch między odczytami (20 testów)</li>
+<li><code>src/Loty.tsx</code>: sylwetki na mapie, lista i panel samolotu ze wszystkimi nadawanymi parametrami, teksty PL/EN/DE</li>
+<li><code>posrednik/loty.js</code>: pośrednik dla Cloudflare Workers (4 testy)</li>
+</ul>
+</td>
+<td>Mateusz Gryczan</td>
+<td>
+Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/88">#88</a> ze screenami
+</td>
+<td>
+<b>19.12.2026, 20:10</b> – otwarcie PR-a<br>
+<b>19.12.2026, 20:11</b> – merge PR-a<br>
+<b>19.12.2026, 20:16</b> – założenie zadania (po scaleniu)<br>
+w toku: wdrożenie pośrednika
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/586b74b">586b74b</a><br>
+<a href="https://github.com/gryczanm/schron-app/commit/7e35128">7e35128</a> (merge PR #88)
+</td>
+<td>
+<a href="adr/0004-samoloty-na-zywo-przez-posrednika.md">ADR-0004</a><br>
+<a href="../GLOSSARY.md">Glosariusz: Samoloty na żywo</a><br>
+<a href="../posrednik/README.md">Uruchomienie pośrednika</a><br>
+<a href="screeny/samoloty-na-zywo/lista-po.jpg">Screen „po”: lista</a><br>
+<a href="screeny/samoloty-na-zywo/samolot-po.jpg">Screen „po”: samolot</a><br>
+<a href="screeny/samoloty-na-zywo/mapa-po.jpg">Screen „po”: mapa</a><br>
+<a href="screeny/samoloty-na-zywo/komputer-ciemny-po.jpg">Screen „po”: komputer, ciemny motyw</a>
+</td>
+</tr>
+
+</tbody>
+</table>
+
+### Stan sprintu
+
+| | Liczba | Zadania |
+|---|---|---|
+| Zamknięte | 6 | #76, #77, #78, #79, #86, #87 |
+| W toku | 1 | #89 (kod scalony, czeka na wdrożenie pośrednika) |
+| Do zrobienia | 6 | #80, #81 (Damian Przedlacki), #82, #83 (Norbert Niemyjski), #84, #85 (Filip Moczydłowski) |
+| Epik | otwarty | #75 |
+
+| Wykonawca | Zadania | Commity na <code>main</code> |
+|---|---|---|
+| Katarzyna Milewska | #76, #77 | bd30ccb |
+| marcelplona | #78, #79 | cd08506 |
+| Mateusz Gryczan | #86, #87, #89 | 5be4ae7, 586b74b (PR #88, merge 7e35128) |
+
+**Przebieg:**
+- **#89 (Mateusz Gryczan):** warstwa „Samoloty na żywo” na dole panelu „Zasięgi broni”. Pokazuje maszyny w locie zarejestrowane w krajach sąsiednich, w promieniu ok. 460 km od środka Polski, i odświeża je co 10 s. Kliknięcie samolotu na mapie albo liście otwiera wszystkie parametry, które nadaje. Stałe zastrzeżenie mówi, że to nie ostrzeżenie, a puste niebo na mapie nie oznacza bezpieczeństwa. Przechodzi 198 testów i <code>npm run build</code>. Sprawdzone ręcznie lokalnie na prawdziwych danych, w rozmiarze telefonu i na komputerze w ciemnym motywie. **Na GitHub Pages warstwy jeszcze nie widać:** trzeba wdrożyć pośrednika na Cloudflare i ustawić zmienną <code>LOTY_URL</code>, dlatego zadanie zostaje otwarte.
+
+<table>
+<tr><th>Po: lista</th><th>Po: samolot</th><th>Po: mapa</th></tr>
+<tr>
+<td><img src="screeny/samoloty-na-zywo/lista-po.jpg" width="190"></td>
+<td><img src="screeny/samoloty-na-zywo/samolot-po.jpg" width="190"></td>
+<td><img src="screeny/samoloty-na-zywo/mapa-po.jpg" width="190"></td>
+</tr>
+<tr><th colspan="3">Po: komputer, ciemny motyw</th></tr>
+<tr><td colspan="3"><img src="screeny/samoloty-na-zywo/komputer-ciemny-po.jpg" width="600"></td></tr>
 </table>
