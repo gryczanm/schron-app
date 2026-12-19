@@ -30,6 +30,7 @@ type Wlasciwosci = {
   geojson?: FeatureCollection<Point>;
   wybrany: Punkt | null;
   onWybierz: (i: number) => void; // i to indeks punktu schronienia w zbiorze
+  onSamolot: (hex: string) => void; // klik w samolot z warstwy lotów (ADR-0004)
   onKlikMapy: () => void;
   onWskaz?: (miejsce: [number, number]) => void; // tryb wskazywania pozycji: każdy klik w mapę podaje miejsce
   centrujWybrany: boolean; // false podczas Prowadzenia, bo wtedy kamerą steruje Prowadzenie
@@ -40,7 +41,7 @@ type Wlasciwosci = {
   children?: ReactNode; // dodatkowe warstwy mapy (Prowadzenie)
 };
 
-export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centrujWybrany, onWidok, pokaz, zasiegi, panel, children }: Wlasciwosci) {
+export function Mapa({ geojson, wybrany, onWybierz, onSamolot, onKlikMapy, onWskaz, centrujWybrany, onWidok, pokaz, zasiegi, panel, children }: Wlasciwosci) {
   const mapa = useRef<MapRef>(null);
   const zwinieta = useRef(false);
   const [nadObiektem, setNadObiektem] = useState(false);
@@ -91,8 +92,9 @@ export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centruj
     if (onWskaz) return onWskaz([e.lngLat.lng, e.lngLat.lat]);
     const m = mapa.current;
     // e.features pochodzi z ostatniego ruchu myszy, a po przybliżeniu klaster pod kursorem już nie istnieje.
-    const [obiekt] = m?.getLayer('klaster') ? m.queryRenderedFeatures(e.point, { layers: ['klaster', 'punkt'] }) : [];
+    const [obiekt] = m?.getLayer('klaster') ? m.queryRenderedFeatures(e.point, { layers: ['klaster', 'punkt', 'samolot'].filter((id) => m.getLayer(id)) }) : [];
     if (!m || !obiekt) return onKlikMapy();
+    if (obiekt.layer.id === 'samolot') return onSamolot(obiekt.properties.hex);
     if (obiekt.layer.id === 'punkt') return onWybierz(obiekt.properties.i);
     const klaster = obiekt;
     try {
@@ -116,7 +118,7 @@ export function Mapa({ geojson, wybrany, onWybierz, onKlikMapy, onWskaz, centruj
       onStyleData={zwinAtrybucje}
       onSourceData={zwinAtrybucje}
       onClick={klik}
-      interactiveLayerIds={geojson ? ['klaster', 'punkt'] : []}
+      interactiveLayerIds={geojson ? ['klaster', 'punkt', 'samolot'] : []}
       onMouseEnter={() => setNadObiektem(true)}
       onMouseLeave={() => setNadObiektem(false)}
       cursor={onWskaz ? 'crosshair' : nadObiektem ? 'pointer' : ''}

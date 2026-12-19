@@ -172,6 +172,75 @@ body,
   color: #1d4ed8;
 }
 
+/* Samoloty na żywo (ADR-0004): sekcja w panelu Zasięgów, lista maszyn i pola wybranego samolotu. */
+.filtr-lotow {
+  background: #0369a1;
+}
+.loty {
+  margin-top: 16px;
+  padding-top: 4px;
+  border-top: 2px solid #e2e8f0;
+}
+.loty-ikona {
+  color: #0369a1;
+  font-size: 18px;
+  line-height: 1.1;
+  text-align: center;
+}
+.loty-zastrzezenie {
+  margin-top: 10px;
+}
+.loty-lista {
+  margin: 0 0 12px;
+  padding: 0;
+  list-style: none;
+}
+.loty-lista button {
+  width: 100%;
+  padding: 8px 0;
+  border: 0;
+  border-bottom: 1px solid #e2e8f0;
+  background: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+.loty-lista small {
+  display: block;
+  color: #475569;
+}
+.loty-grupa {
+  margin: 12px 0 2px;
+  color: #475569;
+  font-size: 13px;
+}
+.loty-pola {
+  margin: 0;
+}
+.loty-pola div {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 5px 0;
+  border-bottom: 1px solid #e2e8f0;
+}
+.loty-pola dt {
+  color: #475569;
+}
+.loty-pola dd {
+  margin: 0;
+  font-weight: 700;
+  text-align: right;
+}
+/* Na telefonie nad panelem zostaje pół mapy, żeby było widać wybrany samolot. Reszta pól się przewija. */
+.panel-dolny:has(.tytul-samolotu) {
+  max-height: 50%;
+}
+.loty-stopka {
+  margin-top: 12px;
+}
+
 /* Panel „Obszary”: wyszukiwarka, ścieżka Polska › województwo › powiat i lista z liczbami. */
 .szukaj {
   box-sizing: border-box;
@@ -297,6 +366,10 @@ body,
   padding: 0 20px 20px;
   overflow: auto;
   box-shadow: 4px 0 20px rgba(0, 0, 0, 0.18);
+}
+/* Kilka etykiet włączonych warstw zajmuje drugi rząd pod legendą, więc pas nad treścią jest wyższy. */
+.aplikacja:has(.filtr-obszaru ~ .filtr-obszaru) .panel-boczny {
+  border-top-width: 156px;
 }
 .panel-boczny .zamknij {
   position: absolute;

@@ -2,6 +2,8 @@
 import { defineConfig } from 'vite';
 import react from '@vitejs/plugin-react';
 import { VitePWA } from 'vite-plugin-pwa';
+// @ts-expect-error pośrednik to zwykły JavaScript, bez typów
+import { ZRODLO } from './posrednik/loty.js';
 
 // GitHub Pages serwuje aplikację pod https://gryczanm.github.io/schron-app/
 export default defineConfig({
@@ -60,5 +62,11 @@ export default defineConfig({
       },
     }),
   ],
-  server: { host: true },
+  server: {
+    host: true,
+    // Loty na żywo (ADR-0004): lokalnie pośrednikiem jest serwer Vite, na GitHub Pages posrednik/loty.js.
+    proxy: {
+      '/schron-app/loty': { target: new URL(ZRODLO).origin, changeOrigin: true, rewrite: () => new URL(ZRODLO).pathname },
+    },
+  },
 });

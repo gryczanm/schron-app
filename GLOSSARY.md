@@ -41,3 +41,7 @@ _Avoid_: region, rejon, strefa
 **Zasięg**:
 Przybliżony zasięg systemu uzbrojenia z otwartych źródeł, liczony od granicy Białorusi albo Obwodu Królewieckiego. Aplikacja pokazuje zasięgi tylko jako materiał edukacyjny w warstwie wyłączonej domyślnie, nigdy jako prognozę ataku ani alarm (ADR-0003).
 _Avoid_: strefa rażenia, zagrożenie, tryb wojenny
+
+**Samoloty na żywo**:
+Warstwa w zakładce Zasięgi z maszynami w locie, które są zarejestrowane w krajach sąsiednich i same nadają swoją pozycję (ADS-B). Wyłączona domyślnie, wymaga internetu. Nie jest ostrzeżeniem ani pełnym obrazem nieba (ADR-0004).
+_Avoid_: radar, zagrożenie z powietrza, śledzenie samolotów wroga
