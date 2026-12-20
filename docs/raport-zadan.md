@@ -1,6 +1,6 @@
 # Raport wykonania zadań
 
-Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, terminy, commity, dokumentacja i testy. Daty pochodzą z GitHuba (założenie zadania i merge do `main`). Stan na 19.12.2026, w trakcie sprintu od 13.12.2026.
+Zestawienie zadań projektu schron-app: zadania z podzadaniami, wykonawcy, terminy, commity, dokumentacja i testy. Daty pochodzą z GitHuba (założenie zadania i merge do `main`). Stan na 20.12.2026, po sprincie 13–20.12.2026.
 
 ## Zespół
 
@@ -757,11 +757,11 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/74"
 <tr><td colspan="3"><img src="screeny/sprint-29-11-13-12/zasiegi-komputer-ciemny-po.jpg" width="600"></td></tr>
 </table>
 
-## Sprint od 13.12.2026
+## Sprint 13–20.12.2026
 
 Epik sprintu: <a href="https://github.com/gryczanm/schron-app/issues/75">#75</a> <b>Dodatki 2: nowe funkcje w panelach</b>. Dwanaście dodatków, po dwa na osobę, każdy w osobnym pliku w <code>src/dodatki/</code> z testami obok. Poza epikiem jest warstwa „Samoloty na żywo” (#89), która rozwija Zasięgi (#73).
 
-Sprint trwa, terminu końca jeszcze nie ustalono. Aplikacja: <a href="https://gryczanm.github.io/schron-app/">gryczanm.github.io/schron-app</a>.
+Termin sprintu: od niedzieli 13.12.2026 do niedzieli 20.12.2026. Aplikacja: <a href="https://gryczanm.github.io/schron-app/">gryczanm.github.io/schron-app</a>.
 
 <table>
 <thead>
@@ -783,17 +783,20 @@ Sprint trwa, terminu końca jeszcze nie ustalono. Aplikacja: <a href="https://gr
 </td>
 <td>Katarzyna Milewska</td>
 <td>
-Zadania na GitHubie, commit bezpośrednio na <code>main</code> („closes #76, closes #77”)
+Epik <a href="https://github.com/gryczanm/schron-app/issues/75">#75</a> i 12 zadań (#76–#87) założone na GitHubie, z opisem, kryteriami akceptacji, etykietami i wykonawcą. Własne zadania: commit bezpośrednio na <code>main</code> („closes #76, closes #77”)
 </td>
 <td>
-<b>19.12.2026, 18:40</b> – założenie zadań<br>
-<b>19.12.2026, 19:00</b> – commit na <code>main</code>, zadania zamknięte automatycznie
+<b>19.12.2026, 18:39</b> – założenie epika<br>
+<b>19.12.2026, 18:40–18:43</b> – założenie 12 zadań<br>
+<b>19.12.2026, 19:00</b> – commit na <code>main</code>, zadania zamknięte automatycznie<br>
+<b>20.12.2026, 10:10</b> – zamknięcie epika
 </td>
 <td>
 <a href="https://github.com/gryczanm/schron-app/commit/bd30ccb">bd30ccb</a>
 </td>
 <td>
-brak screenów<br>
+<a href="screeny/sprint-13-20-12/plecak.jpg">Screen: Lista „Plecak ewakuacyjny” – lista w panelu „i”</a><br>
+<a href="screeny/sprint-13-20-12/losowa-porada.jpg">Screen: Przycisk „Losowa porada” – porada w panelu „i”</a><br>
 testy: <code>plecak.test.ts</code>, <code>losowa-porada.test.ts</code>
 </td>
 </tr>
@@ -815,8 +818,36 @@ Zadania na GitHubie, commit bezpośrednio na <code>main</code> („closes #78, c
 <a href="https://github.com/gryczanm/schron-app/commit/cd08506">cd08506</a>
 </td>
 <td>
-brak screenów<br>
+<a href="screeny/sprint-13-20-12/ulubione-gwiazdka.jpg">Screen: Ulubione punkty schronienia – gwiazdka w panelu punktu</a><br>
+<a href="screeny/sprint-13-20-12/ulubione-lista.jpg">Screen: Ulubione punkty schronienia – lista w panelu „i”</a><br>
+<a href="screeny/sprint-13-20-12/duzy-adres-przycisk.jpg">Screen: Przycisk „Powiększ adres” – przycisk w panelu punktu</a><br>
+<a href="screeny/sprint-13-20-12/duzy-adres.jpg">Screen: Przycisk „Powiększ adres” – adres na całym ekranie</a><br>
 testy: <code>ulubione.test.ts</code>, <code>duzy-adres.test.ts</code>
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/80">#80</a> <b>Notatka do punktu schronienia w panelu punktu</b><br>
+<a href="https://github.com/gryczanm/schron-app/issues/81">#81</a> <b>Przycisk „Kopiuj adres” w panelu punktu</b>
+</td>
+<td>Damian Przedlacki</td>
+<td>
+Zadania na GitHubie, commit bezpośrednio na <code>main</code> („closes #80, closes #81”)
+</td>
+<td>
+<b>19.12.2026, 18:41</b> – założenie zadań<br>
+<b>19.12.2026, 20:56</b> – commit na <code>main</code>, zadania zamknięte automatycznie
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/b973de0">b973de0</a>
+</td>
+<td>
+<a href="screeny/sprint-13-20-12/notatka-edycja.jpg">Screen: Notatka do punktu schronienia – pisanie notatki</a><br>
+<a href="screeny/sprint-13-20-12/notatka.jpg">Screen: Notatka do punktu schronienia – zapisana notatka</a><br>
+<a href="screeny/sprint-13-20-12/kopiuj-adres-przed.jpg">Screen: Przycisk „Kopiuj adres” – przycisk w panelu punktu</a><br>
+<a href="screeny/sprint-13-20-12/kopiuj-adres.jpg">Screen: Przycisk „Kopiuj adres” – po kliknięciu</a><br>
+testy: <code>notatka.test.ts</code>, <code>kopiuj-adres.test.ts</code>
 </td>
 </tr>
 
@@ -839,8 +870,35 @@ Zadania na GitHubie, commit bezpośrednio na <code>main</code> („closes #82, c
 <a href="https://github.com/gryczanm/schron-app/commit/d087163">d087163</a> (przeniesienie plików)
 </td>
 <td>
-brak screenów<br>
+<a href="screeny/sprint-13-20-12/sos-przycisk.jpg">Screen: Przycisk „Sygnał SOS” – przycisk w panelu „i”</a><br>
+<a href="screeny/sprint-13-20-12/sos-swieci.jpg">Screen: Przycisk „Sygnał SOS” – błysk</a><br>
+<a href="screeny/sprint-13-20-12/sos-przerwa.jpg">Screen: Przycisk „Sygnał SOS” – przerwa między błyskami</a><br>
+<a href="screeny/sprint-13-20-12/bateria.jpg">Screen: Stan baterii – stan baterii w panelu „i”</a><br>
+<a href="screeny/sprint-13-20-12/bateria-malo.jpg">Screen: Stan baterii – mało baterii</a><br>
 testy: <code>sos.test.ts</code>, <code>bateria.test.ts</code>
+</td>
+</tr>
+
+<tr>
+<td>
+<a href="https://github.com/gryczanm/schron-app/issues/84">#84</a> <b>Przycisk „Czerwony filtr” w panelu „i”</b><br>
+<a href="https://github.com/gryczanm/schron-app/issues/85">#85</a> <b>Zegar w panelu „i”</b>
+</td>
+<td>Filip Moczydłowski</td>
+<td>
+Zadania na GitHubie, commit bezpośrednio na <code>main</code> („closes #84, closes #85”)
+</td>
+<td>
+<b>19.12.2026, 18:42</b> – założenie zadań<br>
+<b>20.12.2026, 10:07</b> – commit na <code>main</code>, zadania zamknięte automatycznie
+</td>
+<td>
+<a href="https://github.com/gryczanm/schron-app/commit/cfd0e76">cfd0e76</a>
+</td>
+<td>
+<a href="screeny/sprint-13-20-12/czerwony-filtr.jpg">Screen: Przycisk „Czerwony filtr” – włączony filtr</a><br>
+<a href="screeny/sprint-13-20-12/zegar.jpg">Screen: Zegar – zegar w panelu „i”</a><br>
+testy: <code>czerwony-filtr.test.ts</code>, <code>zegar.test.ts</code>
 </td>
 </tr>
 
@@ -861,7 +919,10 @@ Zadania na GitHubie, commit bezpośrednio na <code>main</code> („closes #86, c
 <a href="https://github.com/gryczanm/schron-app/commit/5be4ae7">5be4ae7</a>
 </td>
 <td>
-brak screenów<br>
+<a href="screeny/sprint-13-20-12/rozmiar-tekstu-100.jpg">Screen: Rozmiar tekstu – zwykły rozmiar</a><br>
+<a href="screeny/sprint-13-20-12/rozmiar-tekstu-150.jpg">Screen: Rozmiar tekstu – rozmiar 150%</a><br>
+<a href="screeny/sprint-13-20-12/ocena-przed.jpg">Screen: Moja ocena punktu schronienia – przed oceną</a><br>
+<a href="screeny/sprint-13-20-12/ocena.jpg">Screen: Moja ocena punktu schronienia – cztery gwiazdki</a><br>
 testy: <code>rozmiar-tekstu.test.ts</code>, <code>ocena.test.ts</code>
 </td>
 </tr>
@@ -909,22 +970,95 @@ Zadanie na GitHubie, PR <a href="https://github.com/gryczanm/schron-app/pull/88"
 </tbody>
 </table>
 
-### Stan sprintu
+### Podsumowanie sprintu
 
 | | Liczba | Zadania |
 |---|---|---|
-| Zamknięte | 9 | #76, #77, #78, #79, #82, #83, #86, #87, #89 |
-| Do zrobienia | 4 | #80, #81 (Damian Przedlacki), #84, #85 (Filip Moczydłowski) |
-| Epik | otwarty | #75 |
+| Zamknięte | 13 | #76, #77, #78, #79, #80, #81, #82, #83, #84, #85, #86, #87, #89 |
+| Epik | zamknięty | #75, 20.12.2026 |
 
 | Wykonawca | Zadania | Commity na <code>main</code> |
 |---|---|---|
-| Katarzyna Milewska | #76, #77 | bd30ccb |
+| Katarzyna Milewska | #75 (epik), #76, #77 | bd30ccb |
 | marcelplona | #78, #79 | cd08506 |
+| Damian Przedlacki | #80, #81 | b973de0 |
 | Norbert Niemyjski | #82, #83 | 2ecf879 (przeniesienie plików: d087163, Mateusz Gryczan) |
+| Filip Moczydłowski | #84, #85 | cfd0e76 |
 | Mateusz Gryczan | #86, #87, #89 | 5be4ae7, 586b74b (PR #88, merge 7e35128), 7e7cba4 (PR #90, merge 70bdb93) |
 
 **Przebieg:**
+- **Epik #75 (Katarzyna Milewska):** dwanaście dodatków, po dwa na osobę. Każdy to nowy plik w <code>src/dodatki/</code> z testami obok, więc zadania nie zależały od siebie i wchodziły na <code>main</code> w dowolnej kolejności, jednym commitem na osobę. Dodatki mają razem 96 testów. Po ostatnim commicie sprintu (<code>cfd0e76</code>) przechodzą 243 testy i <code>npm run build</code>: 121 testów sprzed sprintu, 96 z dodatków i 26 z „Samolotów na żywo”. Epik zamknięty 20.12.2026.
+  - **#76 (Katarzyna Milewska):** Przycisk „Plecak ewakuacyjny” w panelu „i” rozwija listę 10 rzeczy do spakowania na wypadek ewakuacji. Każdą można odhaczyć, licznik na przycisku i pasek pokazują postęp, a odhaczone rzeczy zostają po zamknięciu aplikacji.
+  - **#77 (Katarzyna Milewska):** Przycisk „Losowa porada” w panelu „i” pokazuje jedną poradę z poradnika „Co robić w razie alarmu”. Kolejne kliknięcie („Następna porada”) zawsze daje inną poradę. Porady są w języku aplikacji i działają bez internetu.
+  - **#78 (marcelplona):** W panelu punktu przycisk „☆ Dodaj do ulubionych” zapisuje punkt i zmienia się w „★ W ulubionych”. W panelu „i” przycisk „Ulubione” rozwija listę zapisanych punktów z adresem, trasą w Google Maps i przyciskiem „Usuń”. Lista zostaje w przeglądarce.
+  - **#79 (marcelplona):** Przycisk „Powiększ adres” w panelu punktu pokazuje adres na całym ekranie, dużymi czarnymi literami na białym tle, żeby dało się go pokazać komuś z daleka. Rozmiar liter dopasowuje się do długości adresu. Zamyka go × w rogu albo Escape.
+  - **#80 (Damian Przedlacki):** Przycisk „Dodaj notatkę” w panelu punktu otwiera pole tekstowe na własną uwagę, np. którędy jest wejście. Notatka zapisuje się sama w przeglądarce i pokazuje się przy każdym otwarciu tego punktu.
+  - **#81 (Damian Przedlacki):** Przycisk „Kopiuj adres” w panelu punktu kopiuje sam adres do schowka, np. do wklejenia w SMS-ie, i przez 2 sekundy pokazuje „Skopiowano”.
+  - **#82 (Norbert Niemyjski):** Przycisk „Sygnał SOS” w panelu „i” włącza ekran, który miga alfabetem Morse’a: trzy krótkie, trzy długie i trzy krótkie błyski. Wyłącza go × w rogu albo Escape, a ekran w tym czasie nie gaśnie. Miganie ma najwyżej 2 błyski na sekundę.
+  - **#83 (Norbert Niemyjski):** W panelu „i” jest napis ze stanem baterii telefonu, a podczas ładowania dopisek „ładuje się”. Od 20% w dół pojawia się podpowiedź, jak oszczędzać baterię. Działa w Chrome i Edge na komputerze i Androidzie. iPhone i Firefox nie podają stanu baterii, więc tam napisu nie ma.
+  - **#84 (Filip Moczydłowski):** Przycisk „Czerwony filtr” w panelu „i” barwi cały ekran na czerwono, co mniej razi w ciemności. Mapa i przyciski działają pod filtrem jak zwykle, latarka nadal świeci na biało, a wybór zostaje po odświeżeniu strony.
+  - **#85 (Filip Moczydłowski):** W panelu „i” jest zegar z aktualną godziną i sekundami. Zmienia się co sekundę, równo z zegarem telefonu, i jest widoczny także w pełnym ekranie, gdy pasek telefonu z godziną jest schowany.
+  - **#86 (Mateusz Gryczan):** Przyciski „A−” i „A+” w panelu „i” zmieniają rozmiar napisów w panelach i na stronie głównej: 100%, 115%, 130% i 150%. Mapa i legenda zostają bez zmian, a wybór zostaje po odświeżeniu strony.
+  - **#87 (Mateusz Gryczan):** W panelu punktu jest rząd „Moja ocena” z 5 gwiazdkami. Kliknięcie ocenia punkt od 1 do 5, a kliknięcie tej samej gwiazdki drugi raz usuwa ocenę. Ocena zostaje w przeglądarce i nikt inny jej nie widzi.
+
+<table>
+<tr><th colspan="2">Katarzyna Milewska</th></tr>
+<tr><th>#76: Lista w panelu „i”</th><th>#77: Porada w panelu „i”</th></tr>
+<tr>
+<td><img src="screeny/sprint-13-20-12/plecak.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/losowa-porada.jpg" width="150"></td>
+</tr>
+</table>
+<table>
+<tr><th colspan="4">marcelplona</th></tr>
+<tr><th>#78: Gwiazdka w panelu punktu</th><th>#78: Lista w panelu „i”</th><th>#79: Przycisk w panelu punktu</th><th>#79: Adres na całym ekranie</th></tr>
+<tr>
+<td><img src="screeny/sprint-13-20-12/ulubione-gwiazdka.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/ulubione-lista.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/duzy-adres-przycisk.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/duzy-adres.jpg" width="150"></td>
+</tr>
+</table>
+<table>
+<tr><th colspan="4">Damian Przedlacki</th></tr>
+<tr><th>#80: Pisanie notatki</th><th>#80: Zapisana notatka</th><th>#81: Przycisk w panelu punktu</th><th>#81: Po kliknięciu</th></tr>
+<tr>
+<td><img src="screeny/sprint-13-20-12/notatka-edycja.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/notatka.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/kopiuj-adres-przed.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/kopiuj-adres.jpg" width="150"></td>
+</tr>
+</table>
+<table>
+<tr><th colspan="5">Norbert Niemyjski</th></tr>
+<tr><th>#82: Przycisk w panelu „i”</th><th>#82: Błysk</th><th>#82: Przerwa między błyskami</th><th>#83: Stan baterii w panelu „i”</th><th>#83: Mało baterii</th></tr>
+<tr>
+<td><img src="screeny/sprint-13-20-12/sos-przycisk.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/sos-swieci.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/sos-przerwa.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/bateria.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/bateria-malo.jpg" width="150"></td>
+</tr>
+</table>
+<table>
+<tr><th colspan="2">Filip Moczydłowski</th></tr>
+<tr><th>#84: Włączony filtr</th><th>#85: Zegar w panelu „i”</th></tr>
+<tr>
+<td><img src="screeny/sprint-13-20-12/czerwony-filtr.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/zegar.jpg" width="150"></td>
+</tr>
+</table>
+<table>
+<tr><th colspan="4">Mateusz Gryczan</th></tr>
+<tr><th>#86: Zwykły rozmiar</th><th>#86: Rozmiar 150%</th><th>#87: Przed oceną</th><th>#87: Cztery gwiazdki</th></tr>
+<tr>
+<td><img src="screeny/sprint-13-20-12/rozmiar-tekstu-100.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/rozmiar-tekstu-150.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/ocena-przed.jpg" width="150"></td>
+<td><img src="screeny/sprint-13-20-12/ocena.jpg" width="150"></td>
+</tr>
+</table>
+
 - **#89 (Mateusz Gryczan):** warstwa „Samoloty na żywo” na dole panelu „Zasięgi broni”. Pokazuje maszyny w locie zarejestrowane w krajach sąsiednich, w promieniu ok. 460 km od środka Polski, z nowymi danymi co 30 s. Kliknięcie samolotu na mapie albo liście otwiera wszystkie parametry, które nadaje. Stałe zastrzeżenie mówi, że to nie ostrzeżenie, a puste niebo na mapie nie oznacza bezpieczeństwa. Przechodzi 200 testów i <code>npm run build</code>. Sprawdzone ręcznie lokalnie na prawdziwych danych, w rozmiarze telefonu i na komputerze w ciemnym motywie. Po wdrożeniu pośrednika na Cloudflare okazało się, że adsb.fi odrzuca jego zapytania, więc PR #90 zmienił źródło na adsb.lol. Warstwa działa na GitHub Pages, sprawdzone 19.12.2026. Limit źródła to 500 zapytań na dobę bez klucza. Po jego wyczerpaniu zamiast samolotów widać komunikat.
 
 <table>
